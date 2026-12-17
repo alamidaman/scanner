@@ -57,14 +57,20 @@
     .result-label{font-size:10px;color:#667085;line-height:1.25}
     .result-name{font-size:16px;font-weight:850;color:#171b2e;line-height:1.2;overflow-wrap:anywhere}
     .result-purpose{font-size:13px;font-weight:750;color:#171b2e;line-height:1.25}
-    .result-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 8px;border:1px solid var(--line);border-top:0;border-radius:0 0 13px 13px;background:#fff}
-    .result-meta-item{min-width:0;padding:9px 7px;display:flex;gap:6px;align-items:flex-start;border-right:1px solid var(--line)}
-    .result-meta-item:last-child{border-right:0}
-    .result-meta-icon{font-size:19px;line-height:1.2;flex:0 0 auto;color:#293451}
-    .result-meta-value{font-size:12px;font-weight:850;color:#171b2e;line-height:1.25;overflow-wrap:anywhere}
-    #detailPlate{font-size:23px;font-weight:900;line-height:1.15;letter-spacing:.7px;color:#171b3b}
-    .result-meta-item:has(#detailPlate){background:#f7f5ff}
-    .result-meta-value small{display:block;font-size:10px;font-weight:600;color:#475067;margin-top:2px}
+    .result-owner-row,.result-vehicle-row{display:grid;gap:9px;margin:9px 10px 0}
+    .result-owner-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .result-vehicle-row{grid-template-columns:.85fr 1.35fr 1fr}
+    .result-info-card,.result-validity-card{min-width:0;display:flex;align-items:flex-start;gap:8px;padding:11px 9px;border:1px solid var(--line);border-radius:12px;background:#fff}
+    .result-info-card .result-meta-icon,.result-validity-card .result-meta-icon{color:#6541c8;flex:0 0 21px}
+    .result-info-copy{min-width:0;flex:1}
+    .result-info-value{font-size:13px;font-weight:850;color:#171b2e;line-height:1.3;overflow-wrap:anywhere}
+    .result-info-card.compact{padding:10px 7px;gap:6px}
+    .result-info-card.compact .result-meta-icon{flex-basis:18px}
+    .result-info-card.compact .result-meta-icon svg{width:18px;height:18px}
+    .plate-card{background:#f4f0ff;border-color:#ded4ff}
+    #detailPlate{font-size:19px;font-weight:900;line-height:1.15;letter-spacing:.45px;color:#33206f;white-space:nowrap}
+    .result-validity-card{margin:9px 10px 0;padding:10px 12px;background:#fafaff}
+    .result-valid-from{font-size:10px;font-weight:600;color:#667085;margin-top:2px}
     .result-checkin{margin:9px 8px 0}
     .result-checkin .btn-checkin{margin:0;min-height:43px;padding:9px 12px;border-radius:9px;font-size:17px}
     .result-checkin .already-in{display:flex;align-items:center;justify-content:center;gap:9px;background:#16852f;color:#fff;border-radius:9px;padding:10px;font-size:17px;font-weight:900}
@@ -76,9 +82,10 @@
     #visitorStatusMessage{margin:7px 8px 0;padding:8px;font-size:11px}
     #visitorLicenseArea{padding:0 8px}
     #visitorLicensePhoto{margin-bottom:8px}
+    @media(max-width:380px){.result-owner-row,.result-vehicle-row{gap:6px;margin-left:8px;margin-right:8px}.result-info-card.compact{padding:9px 5px;gap:4px}.result-info-value{font-size:12px}#detailPlate{font-size:16px}.result-label{font-size:9px}}
     .hidden{display:none!important}#deliveryCard{margin-top:14px}.small-note{margin:18px 0 5px;text-align:center;color:#8a90a2;font-size:11px;line-height:1.5}
     .primary-action{background:var(--purple-light);color:var(--purple)}
-    @media(max-width:380px){.container{padding-left:10px;padding-right:10px}.header{margin-left:-10px;margin-right:-10px}.card{padding:14px}.detail-label{flex-basis:39%}#visitorResult .detail-row:nth-of-type(5),#visitorResult .detail-row:nth-of-type(10),#visitorResult .detail-row:nth-of-type(13),#visitorResult .detail-row:nth-of-type(14){width:48.5%}}
+    @media(max-width:380px){.container{padding-left:10px;padding-right:10px}.header{margin-left:-10px;margin-right:-10px}.card{padding:14px}.detail-label{flex-basis:39%}}
   </style>
 </head>
 
@@ -89,7 +96,7 @@
     <div class="card header">
       <img src="logo.png" alt="Alam Idaman" class="logo">
       <div>
-        <div class="header-title">Alam Idaman</div>
+        <div class="header-title">Alam Idaman 01</div>
         <div class="subtitle">VMS Scanner · Taman Tasik Puchong</div>
       </div>
     </div>
@@ -180,52 +187,36 @@
         </div>
       </div>
 
-      <div class="result-meta">
-        <div class="result-meta-item">
-          <span class="result-meta-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 21v-7h6v7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
-          <div>
-            <div class="result-label">Unit Rumah</div>
-            <div id="detailUnit" class="result-meta-value">-</div>
-          </div>
-        </div>
-        <div class="result-meta-item">
-          <span class="result-meta-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 13l1.5-5h15L21 13v6h-2v-2H5v2H3zM6 8l1-3h10l1 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="13" r="1.4" fill="currentColor"/><circle cx="17" cy="13" r="1.4" fill="currentColor"/></svg></span>
-          <div>
-            <div class="result-label">No. Plat</div>
-            <div id="detailPlate" class="result-meta-value">-</div>
-          </div>
-        </div>
-        <div class="result-meta-item">
-          <span class="result-meta-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 3v4M17 3v4M3 10h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-          <div>
-            <div class="result-label">Tempoh Sah</div>
-            <div id="detailValidUntil" class="result-meta-value">-</div>
-            <div id="detailValidFrom" class="result-meta-value" style="font-size:10px;font-weight:600;color:#475067;"></div>
-          </div>
-        </div>
-        <div class="result-meta-item">
+      <div class="result-owner-row">
+        <div class="result-info-card">
           <span class="result-meta-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c0-4.2 3.3-7 8-7s8 2.8 8 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-          <div>
-            <div class="result-label">Nama Owner</div>
-            <div id="detailResidentDisplay" class="result-meta-value">-</div>
-          </div>
+          <div class="result-info-copy"><div class="result-label">Nama Owner</div><div id="detailResidentDisplay" class="result-info-value">-</div></div>
         </div>
-        <div class="result-meta-item">
+        <div class="result-info-card">
           <span class="result-meta-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 3.8 9.2 3l2.1 4.6-2 1.7a15.2 15.2 0 0 0 5.4 5.4l1.7-2 4.6 2.1-.8 2.6a2.2 2.2 0 0 1-2.4 1.6A16.5 16.5 0 0 1 5 6.2a2.2 2.2 0 0 1 1.6-2.4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <div>
-            <div class="result-label">Telefon Owner</div>
-            <div id="detailPhoneDisplay" class="result-meta-value">-</div>
-          </div>
-        </div>
-        <div class="result-meta-item">
-          <span class="result-meta-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 13 1.6-5h14.8L21 13v6h-2v-2H5v2H3zM6 8l1-3h10l1 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="13" r="1.3" fill="currentColor"/><circle cx="17" cy="13" r="1.3" fill="currentColor"/></svg></span>
-          <div>
-            <div class="result-label">Jenis Kenderaan</div>
-            <div id="detailVehicleDisplay" class="result-meta-value">-</div>
-          </div>
+          <div class="result-info-copy"><div class="result-label">Telefon Owner</div><div id="detailPhoneDisplay" class="result-info-value">-</div></div>
         </div>
       </div>
 
+      <div class="result-vehicle-row">
+        <div class="result-info-card compact">
+          <span class="result-meta-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 21v-7h6v7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+          <div class="result-info-copy"><div class="result-label">Unit Rumah</div><div id="detailUnit" class="result-info-value">-</div></div>
+        </div>
+        <div class="result-info-card compact plate-card">
+          <span class="result-meta-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 13l1.5-5h15L21 13v6h-2v-2H5v2H3zM6 8l1-3h10l1 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="13" r="1.4" fill="currentColor"/><circle cx="17" cy="13" r="1.4" fill="currentColor"/></svg></span>
+          <div class="result-info-copy"><div class="result-label">No. Plate</div><div id="detailPlate" class="result-info-value">-</div></div>
+        </div>
+        <div class="result-info-card compact">
+          <span class="result-meta-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 13 1.6-5h14.8L21 13v6h-2v-2H5v2H3zM6 8l1-3h10l1 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="13" r="1.3" fill="currentColor"/><circle cx="17" cy="13" r="1.3" fill="currentColor"/></svg></span>
+          <div class="result-info-copy"><div class="result-label">Jenis Kenderaan</div><div id="detailVehicleDisplay" class="result-info-value">-</div></div>
+        </div>
+      </div>
+
+      <div class="result-validity-card">
+        <span class="result-meta-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 3v4M17 3v4M3 10h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <div class="result-info-copy"><div class="result-label">Tempoh Sah</div><div id="detailValidUntil" class="result-info-value">-</div><div id="detailValidFrom" class="result-valid-from"></div></div>
+      </div>
       <!-- Data tambahan dikekalkan untuk integrasi dan rujukan; tidak mengganggu susun atur utama -->
       <div class="hidden" aria-hidden="true">
         <span id="detailVisitorId">-</span>
