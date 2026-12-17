@@ -1,321 +1,286 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#171a35">
-  <title>Alam Idaman | VMS Scanner</title>
+  <title>Scanner VMS Alam Idaman</title>
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 
   <style>
-    :root {
-      --navy: #171a35;
-      --navy-soft: #25294a;
-      --purple: #6844c7;
-      --purple-light: #f0ebff;
-      --green: #16853a;
-      --green-light: #e5f8e9;
-      --red: #c62828;
-      --red-light: #ffebee;
-      --text: #171a2f;
-      --muted: #70758a;
-      --line: #e7e9f1;
-      --surface: #ffffff;
-      --page: #f3f4f9;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      padding: 0 0 28px;
-      background: var(--page);
-      color: var(--text);
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    button, input, select { font: inherit; }
-    button { cursor: pointer; }
-    .app-shell { width: 100%; max-width: 560px; margin: 0 auto; min-height: 100vh; }
-
-    .top-header {
-      color: #fff;
-      background: linear-gradient(135deg, var(--navy), var(--navy-soft));
-      padding: 24px 20px 25px;
-      border-radius: 0 0 25px 25px;
-      box-shadow: 0 8px 24px rgba(23, 26, 53, .16);
-    }
-
-    .brand-row { display: flex; align-items: center; gap: 13px; }
-    .brand-logo {
-      width: 54px; height: 54px; object-fit: contain;
-      background: rgba(255,255,255,.10); border-radius: 15px; padding: 5px;
-    }
-    .brand-copy { min-width: 0; }
-    .brand-name { font-size: 20px; line-height: 1.15; font-weight: 800; letter-spacing: -.35px; }
-    .brand-location { margin-top: 4px; color: #d8d9e8; font-size: 12px; }
-    .brand-divider { height: 42px; width: 1px; background: rgba(255,255,255,.25); margin: 0 2px; }
-    .app-name { font-size: 16px; font-weight: 750; }
-    .app-subtitle { color: #d8d9e8; font-size: 11px; margin-top: 4px; }
-
-    .main-content { padding: 17px 14px 0; }
-    .menu-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-bottom: 17px; }
-    .menu-button {
-      min-height: 88px; padding: 12px 5px 10px; border: 1px solid transparent;
-      border-radius: 17px; background: #fff; color: var(--navy);
-      display: flex; flex-direction: column; justify-content: center; align-items: center;
-      gap: 8px; box-shadow: 0 3px 12px rgba(31, 36, 70, .06);
-      font-size: 12px; font-weight: 750; line-height: 1.2;
-      transition: background .15s ease, color .15s ease, transform .15s ease;
-    }
-    .menu-button:active { transform: scale(.98); }
-    .menu-button .menu-icon { width: 27px; height: 27px; display: block; }
-    .menu-button.active { color: #fff; background: linear-gradient(145deg, #754fe0, #5935b7); box-shadow: 0 7px 16px rgba(104,68,199,.25); }
-
-    .panel {
-      background: var(--surface); border: 1px solid rgba(225,227,237,.8);
-      border-radius: 21px; padding: 15px; margin-bottom: 15px;
-      box-shadow: 0 5px 20px rgba(30, 34, 66, .06);
-    }
-    .panel-heading { font-size: 17px; font-weight: 800; margin: 1px 0 13px; letter-spacing: -.25px; }
-    .panel-hint { color: var(--muted); font-size: 12px; line-height: 1.5; margin: -6px 0 13px; }
-
-    #reader {
-      width: 100%; min-height: 250px; overflow: hidden; border-radius: 16px;
-      background: #10121d; border: 4px solid #f0eff6;
-    }
-    #reader video { width: 100% !important; height: auto !important; border-radius: 12px; object-fit: cover; }
-    #reader__dashboard_section_csr button {
-      width: auto; min-height: 38px; padding: 8px 12px; margin: 5px;
-      border-radius: 9px; background: var(--purple); color: white;
-    }
-    #reader__dashboard_section_swaplink { color: var(--purple); }
-
-    .message {
-      padding: 12px 13px; margin-top: 12px; border-radius: 12px;
-      text-align: center; background: #f0f1f6; color: #44495e;
-      font-size: 13px; line-height: 1.5;
-    }
-    .success { background: var(--green-light) !important; color: #126b2e !important; }
-    .error { background: var(--red-light) !important; color: #b42318 !important; }
-    .warning { background: #fff4d9 !important; color: #8a5a00 !important; }
-
-    .action-button {
-      width: 100%; min-height: 49px; border: 0; border-radius: 13px;
-      padding: 13px 15px; margin-top: 10px; background: var(--purple);
-      color: #fff; font-size: 14px; font-weight: 800;
-      box-shadow: 0 4px 10px rgba(104,68,199,.16);
-    }
-    .action-button:disabled { background: #a8a9b3; box-shadow: none; cursor: not-allowed; }
-    .button-secondary { background: #eef0f6; color: var(--navy); box-shadow: none; }
-    .button-dark { background: var(--navy-soft); box-shadow: none; }
-    .button-green { background: var(--green); box-shadow: none; }
-    .button-red { background: #d83b3b; box-shadow: none; }
-    .button-teal { background: #2798a8; box-shadow: none; }
-
-    input, select {
-      width: 100%; min-height: 48px; padding: 12px 13px;
-      border: 1px solid #dfe2ec; border-radius: 11px;
-      background: #fff; color: var(--text); font-size: 15px; outline: none;
-    }
-    input:focus, select:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(104,68,199,.10); }
-    input[type="file"] { padding: 9px; font-size: 13px; background: #fafaff; }
-    label { display: block; margin: 13px 0 7px; color: #4d5268; font-size: 12px; font-weight: 700; }
-
-    .status {
-      padding: 19px 12px; margin: 0 0 12px; border-radius: 15px;
-      text-align: center; font-size: 25px; font-weight: 900; letter-spacing: .5px;
-    }
-    .status-valid { background: var(--green-light); color: var(--green); }
-    .status-expired { background: var(--red-light); color: var(--red); }
-
-    .detail-card { border: 1px solid var(--line); border-radius: 14px; padding: 4px 13px; }
-    .detail-row {
-      display: flex; justify-content: space-between; align-items: flex-start;
-      gap: 12px; padding: 12px 0; border-bottom: 1px solid #eff0f5;
-      font-size: 13px;
-    }
-    .detail-row:last-child { border-bottom: 0; }
-    .detail-label { color: var(--muted); flex: 0 0 40%; }
-    .detail-value { color: var(--text); font-weight: 750; text-align: right; word-break: break-word; }
-
-    .section-subtitle { font-size: 14px; font-weight: 800; margin: 17px 0 5px; }
-    .hidden { display: none !important; }
-    .small-note { padding: 12px 5px 0; text-align: center; color: #8b8fa0; font-size: 11px; }
-
-    .placeholder-icon {
-      width: 58px; height: 58px; margin: 4px auto 12px; border-radius: 18px;
-      display: grid; place-items: center; color: var(--purple); background: var(--purple-light);
-    }
-    .placeholder-copy { text-align: center; color: var(--muted); font-size: 13px; line-height: 1.6; }
-    .placeholder-copy strong { display: block; color: var(--navy); font-size: 16px; margin-bottom: 5px; }
-
-    @media (max-width: 360px) {
-      .top-header { padding: 20px 14px; }
-      .brand-logo { width: 46px; height: 46px; }
-      .brand-name { font-size: 17px; }
-      .app-name { font-size: 14px; }
-      .menu-button { min-height: 82px; font-size: 11px; }
-      .main-content { padding-left: 10px; padding-right: 10px; }
-      .panel { padding: 12px; }
-      .detail-label { flex-basis: 36%; }
-    }
+    :root{--navy:#171b3b;--purple:#6541c8;--purple-light:#eee9ff;--green:#16833b;--green-light:#e4f8e9;--red:#c62828;--red-light:#ffebee;--muted:#667085;--line:#e6e8f0;--bg:#f3f5fa}
+    *{box-sizing:border-box}
+    body{margin:0;padding:0;font-family:Arial,sans-serif;background:var(--bg);color:#171b2e}
+    .container{width:100%;max-width:560px;margin:0 auto;padding:0 14px 28px}
+    .card{background:#fff;padding:17px;margin:14px 0;border:1px solid #edf0f6;border-radius:20px;box-shadow:0 5px 20px rgba(25,31,65,.07)}
+    .header{margin:0 -14px 14px;padding:22px 18px 18px;border:0;border-radius:0 0 24px 24px;background:linear-gradient(135deg,#171b3b,#29245c);color:#fff;text-align:left;display:flex;align-items:center;gap:14px}
+    .logo{display:block;width:58px;height:58px;object-fit:contain;margin:0;flex:0 0 58px;background:#fff;border-radius:15px;padding:4px}
+    .header-title{font-size:20px;font-weight:800;line-height:1.2}.subtitle{margin-top:5px;color:#d7d9ed;font-size:12px;letter-spacing:.2px}
+    .menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+    .menu button{margin:0;min-height:76px;padding:10px 5px;border:1px solid var(--line);border-radius:15px;background:#fff;color:#29304b;font-size:12px;font-weight:700;line-height:1.25;box-shadow:0 2px 7px rgba(25,31,65,.04)}
+    .menu button.active{background:var(--purple);border-color:var(--purple);color:#fff;box-shadow:0 5px 14px rgba(101,65,200,.25)}
+    .menu-icon{display:block;font-size:22px;margin-bottom:6px}
+    .section-title{font-size:17px;font-weight:800;margin:0 0 14px;color:#1c2340}
+    input,select{width:100%;padding:14px;border:1px solid #d9deea;border-radius:12px;font-size:16px;background:#fff;color:#202642;outline:none}
+    input:focus,select:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(101,65,200,.12)}
+    button{width:100%;padding:14px;margin-top:10px;border:0;border-radius:12px;background:var(--purple);color:#fff;font-size:15px;font-weight:800;cursor:pointer;transition:.15s}
+    button:disabled{background:#aeb3c1!important;cursor:not-allowed}
+    .btn-stop{background:#667085}.btn-lesen{background:var(--purple)}.btn-checkin{background:var(--green);font-size:17px;min-height:54px}
+    #scanSection,#deliveryCard,#vehicleSearchCard{scroll-margin-top:12px}
+    #reader{width:100%;min-height:260px;overflow:hidden;border-radius:16px;background:#101321}
+    #reader video{width:100%!important;height:auto!important;border-radius:16px}
+    #reader__dashboard_section_csr button{width:auto!important;margin:5px!important}
+    .message{padding:12px 14px;margin-top:12px;border-radius:12px;text-align:center;background:#f0f2f7;color:#475067;font-size:13px;line-height:1.5}
+    .success{background:var(--green-light);color:#126b30}.error{background:var(--red-light);color:#b42318}.warning{background:#fff4d6;color:#8a5b00}
+    .status{padding:17px 14px;margin-bottom:14px;border-radius:16px;text-align:center;font-size:23px;font-weight:900;letter-spacing:.4px}
+    .status-valid{background:var(--green-light);color:#08752e;border:1px solid #c6efcf}.status-expired,.status-rejected{background:var(--red-light);color:#b42318;border:1px solid #ffd2d2}
+    .detail-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+    .detail-row:last-of-type{border-bottom:0}.detail-label{color:var(--muted);flex:0 0 42%;font-size:13px}.detail-value{font-weight:750;text-align:right;word-break:break-word;color:#202642;font-size:14px}
+    /* Hasil carian dipersembahkan sebagai kad moden */
+    #visitorResult,#openHouseResult{border-radius:22px;padding:18px}
+    #visitorResult .section-title,#openHouseResult .section-title{font-size:18px}
+    #visitorStatus{display:flex;align-items:center;justify-content:center;gap:9px;min-height:66px}
+    #visitorStatus.status-valid:before{content:'✓';display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#15933f;color:#fff;font-size:22px}
+    #visitorStatus.status-expired:before{content:'!';display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#c62828;color:#fff;font-size:20px}
+    #visitorResult .detail-row:nth-of-type(9){background:#f6f7fb;border:0;border-radius:14px;padding:15px;margin:8px 0}
+    #visitorResult .detail-row:nth-of-type(9) .detail-label{font-size:12px}
+    #visitorResult .detail-row:nth-of-type(9) .detail-value{font-size:18px;color:#171b3b}
+    #visitorResult .detail-row:nth-of-type(5),#visitorResult .detail-row:nth-of-type(10),#visitorResult .detail-row:nth-of-type(13),#visitorResult .detail-row:nth-of-type(14){background:#f7f8fc;border-radius:12px;padding:11px;margin:5px 0;border:0}
+    #visitorResult .detail-row:nth-of-type(5),#visitorResult .detail-row:nth-of-type(10){display:inline-flex;width:49%;vertical-align:top;flex-direction:column;gap:5px}
+    #visitorResult .detail-row:nth-of-type(13),#visitorResult .detail-row:nth-of-type(14){display:inline-flex;width:49%;vertical-align:top;flex-direction:column;gap:5px}
+    #visitorResult .detail-row:nth-of-type(5) .detail-label,#visitorResult .detail-row:nth-of-type(10) .detail-label,#visitorResult .detail-row:nth-of-type(13) .detail-label,#visitorResult .detail-row:nth-of-type(14) .detail-label{flex:auto}
+    #visitorResult .detail-row:nth-of-type(5) .detail-value,#visitorResult .detail-row:nth-of-type(10) .detail-value,#visitorResult .detail-row:nth-of-type(13) .detail-value,#visitorResult .detail-row:nth-of-type(14) .detail-value{text-align:left;font-size:14px}
+    .hidden{display:none!important}#deliveryCard{margin-top:14px}.small-note{margin:18px 0 5px;text-align:center;color:#8a90a2;font-size:11px;line-height:1.5}
+    .primary-action{background:var(--purple-light);color:var(--purple)}
+    @media(max-width:380px){.container{padding-left:10px;padding-right:10px}.header{margin-left:-10px;margin-right:-10px}.card{padding:14px}.detail-label{flex-basis:39%}#visitorResult .detail-row:nth-of-type(5),#visitorResult .detail-row:nth-of-type(10),#visitorResult .detail-row:nth-of-type(13),#visitorResult .detail-row:nth-of-type(14){width:48.5%}}
   </style>
 </head>
 
 <body>
-  <div class="app-shell">
-    <header class="top-header">
-      <div class="brand-row">
-        <img src="logo.png" alt="Alam Idaman" class="brand-logo">
-        <div class="brand-copy">
-          <div class="brand-name">Alam Idaman</div>
-          <div class="brand-location">Taman Tasik Puchong</div>
-        </div>
-        <div class="brand-divider"></div>
-        <div class="brand-copy">
-          <div class="app-name">VMS Scanner</div>
-          <div class="app-subtitle">PPAI Alam Idaman</div>
-        </div>
+  <div class="container">
+
+    <!-- HEADER -->
+    <div class="card header">
+      <img src="logo.png" alt="Alam Idaman" class="logo">
+      <div>
+        <div class="header-title">Alam Idaman</div>
+        <div class="subtitle">VMS Scanner · Taman Tasik Puchong</div>
       </div>
-    </header>
+    </div>
 
-    <main class="main-content">
-      <nav class="menu-grid" aria-label="Menu utama">
-        <button type="button" class="menu-button active" id="tabScan" onclick="showScannerTab('scan')">
-          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
-            <rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v2m-3 2h3v3m-6-3v3"/>
-          </svg>
-          <span>Imbas QR</span>
-        </button>
-        <button type="button" class="menu-button" id="tabLicense" onclick="showScannerTab('license')">
-          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2.5" y="4" width="19" height="16" rx="2.5"/><circle cx="8" cy="10" r="2.2"/><path d="M4.8 16c.8-2.3 5.6-2.3 6.4 0M14 9h4.5M14 13h4.5"/>
-          </svg>
-          <span>Record License</span>
-        </button>
-        <button type="button" class="menu-button" id="tabVehicle" onclick="showScannerTab('vehicle')">
-          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m5 11 1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11"/><path d="M3 11h18v7H3z"/><path d="M6 18v2m12-2v2M6 14h2m8 0h2"/>
-          </svg>
-          <span>Cari Kenderaan</span>
-        </button>
-      </nav>
+    <!-- 3 MENU UTAMA -->
+    <nav class="menu" aria-label="Menu utama">
+      <button type="button" class="active" aria-pressed="true" onclick="navigateMenu('scanSection', this)"><span class="menu-icon">▦</span>Imbas QR</button>
+      <button type="button" aria-pressed="false" onclick="navigateMenu('deliveryCard', this)"><span class="menu-icon">▣</span>Record License</button>
+      <button type="button" aria-pressed="false" onclick="navigateMenu('vehicleSearchCard', this)"><span class="menu-icon">🚘</span>Cari Kenderaan</button>
+    </nav>
 
-      <!-- TAB 1: IMBAS QR -->
-      <section id="scanPanel">
-        <div class="panel">
-          <div class="panel-heading">Imbas Kod QR</div>
-          <div class="panel-hint">Halakan kamera ke QR Visitor Pass atau Open House.</div>
-          <div id="reader"></div>
-          <div id="scannerMessage" class="message">Tekan MULA IMBAS untuk mengaktifkan kamera.</div>
-          <button id="startBtn" type="button" class="action-button" onclick="startScanner()">MULA IMBAS</button>
-          <button id="stopBtn" type="button" class="action-button button-dark" onclick="stopScanner()" disabled>HENTI KAMERA</button>
+    <!-- QR SCANNER -->
+    <div class="card" id="scanSection">
+      <div class="section-title">Scan Visitor QR</div>
+      <div id="reader"></div>
+      <div id="scannerMessage" class="message">
+        Tekan START CAMERA untuk scan QR Visitor Pass.
+      </div>
+      <button id="startBtn" type="button" onclick="startScanner()">START CAMERA</button>
+      <button id="stopBtn" type="button" class="btn-stop" onclick="stopScanner()" disabled>STOP CAMERA</button>
+    </div>
+
+    <!-- Hidden reference field used internally by existing QR/Open House logic -->
+    <input id="visitorIdInput" type="hidden">
+    
+    <!-- OPEN HOUSE RESULT -->
+    <div id="openHouseResult" class="card hidden">
+      <div class="section-title">Open House Information</div>
+    
+      <div class="detail-row">
+        <div class="detail-label">Open House ID</div>
+        <div id="ohDetailId" class="detail-value">-</div>
+      </div>
+    
+      <div class="detail-row">
+        <div class="detail-label">Nama Tuan Rumah</div>
+        <div id="ohDetailOwner" class="detail-value">-</div>
+      </div>
+    
+      <div class="detail-row">
+        <div class="detail-label">Unit Rumah</div>
+        <div id="ohDetailUnit" class="detail-value">-</div>
+      </div>
+
+      <div class="detail-row">
+        <div class="detail-label">No. Telefon</div>
+        <div id="ohDetailPhone" class="detail-value">-</div>
+      </div>
+    
+      <div class="detail-row">
+        <div class="detail-label">Tarikh Open House</div>
+        <div id="ohDetailDate" class="detail-value">-</div>
+      </div>
+    
+      <div class="section-title" style="margin-top:12px;">Maklumat Kenderaan</div>
+    
+      <label for="ohPlateInput">Nombor Plat Kenderaan</label>
+      <input id="ohPlateInput" type="text" placeholder="Contoh: ABC1234" autocomplete="off" style="text-transform: uppercase; margin-top:12px;">
+      <div id="ohLicenseArea" class="hidden">
+        <label for="ohLicensePhoto" style="display:block;margin-top:14px;">Gambar depan lesen memandu</label>
+        <input id="ohLicensePhoto" type="file" accept="image/*" style="margin-top:8px;width:100%;">
+      </div>
+    
+      <button id="ohRecordBtn" type="button" onclick="recordOpenHouseScan()">REKOD PELAWAT</button>
+    </div>
+
+    <!-- VISITOR RESULT -->
+    <div id="visitorResult" class="card hidden">
+      <div class="section-title">Visitor Information</div>
+      <div id="visitorStatus" class="status">-</div>
+      <div id="visitorStatusMessage" class="message hidden"></div>
+
+      <div class="detail-row">
+        <div class="detail-label">Visitor ID</div>
+        <div id="detailVisitorId" class="detail-value">-</div>
+      </div>
+
+      <div class="detail-row">
+        <div class="detail-label">Unit Rumah</div>
+        <div id="detailUnit" class="detail-value">-</div>
+      </div>
+
+      <div class="detail-row">
+        <div class="detail-label">Nama Penduduk</div>
+        <div id="detailResident" class="detail-value">-</div>
+      </div>
+
+      <div class="detail-row">
+        <div class="detail-label">No. Telefon</div>
+        <div id="detailPhone" class="detail-value">-</div>
+      </div>
+
+      <div class="detail-row">
+        <div class="detail-label">Jenis Pelawat</div>
+        <div id="detailVisitorType" class="detail-value">-</div>
+      </div>
+
+      <div class="detail-row">
+        <div class="detail-label">Nama Pelawat</div>
+        <div id="detailVisitorName" class="detail-value">-</div>
+      </div>
+
+      <div class="detail-row">
+        <div class="detail-label">No. Plat</div>
+        <div id="detailPlate" class="detail-value">-</div>
+      </div>
+
+      <div class="detail-row">
+        <div class="detail-label">Jenis Kenderaan</div>
+        <div id="detailVehicle" class="detail-value">-</div>
+      </div>
+
+      <div class="detail-row">
+        <div class="detail-label">Tujuan Lawatan</div>
+        <div id="detailPurpose" class="detail-value">-</div>
+      </div>
+
+      <div class="detail-row">
+        <div class="detail-label">Valid From</div>
+        <div id="detailValidFrom" class="detail-value">-</div>
+      </div>
+
+      <div class="detail-row">
+        <div class="detail-label">Valid Until</div>
+        <div id="detailValidUntil" class="detail-value">-</div>
+      </div>
+
+      <!-- CHECK IN -->
+      <div id="checkInArea" class="hidden">
+        <div id="visitorLicenseArea" class="hidden">
+          <label for="visitorLicensePhoto" style="display:block;margin:12px 0 6px;">Gambar depan lesen memandu (wajib untuk CHECK IN pertama)</label>
+          <input id="visitorLicensePhoto" type="file" accept="image/*" style="width:100%;margin-bottom:12px;">
+        </div>
+        <button id="checkInBtn" type="button" class="btn-checkin" onclick="checkInVisitor()">CHECK IN</button>
+      </div>
+
+      <!-- ALREADY CHECKED IN -->
+      <div id="alreadyCheckedIn" class="message warning hidden">
+        SUDAH CHECK IN
+      </div>
+    </div>
+
+    <!-- GLOBAL MESSAGE -->
+    <div id="globalMessage" class="message hidden"></div>
+
+    <!-- REKOD DELIVERY -->
+    <div id="deliveryCard" class="card hidden">
+      <div id="deliveryForm" style="margin-top:0;">
+        <div class="section-title">Rekod Delivery</div>
+
+        <label for="deliveryCompany">Delivery Company</label>
+        <select id="deliveryCompany" style="width:100%;padding:13px;border:1px solid #ccc;border-radius:8px;font-size:16px;background:#fff;margin-top:8px;">
+          <option value="">Memuatkan senarai syarikat...</option>
+        </select>
+
+        <label for="deliveryPlate" style="display:block;margin-top:14px;">No. Plate</label>
+        <input id="deliveryPlate" type="text" placeholder="Contoh: ABC1234" autocomplete="off" oninput="this.value = this.value.toUpperCase();" style="text-transform:uppercase;margin-top:8px;">
+
+        <div id="deliveryLicenseArea" class="hidden">
+          <label for="deliveryLicensePhoto" style="display:block;margin-top:14px;">Gambar depan lesen memandu</label>
+          <input id="deliveryLicensePhoto" type="file" accept="image/*" style="margin-top:8px;width:100%;">
         </div>
 
-        <input id="visitorIdInput" type="hidden">
-        <div id="noQrLicenseArea" class="hidden"></div>
+        <div id="deliveryFormMessage" class="message hidden"></div>
+        <button id="saveDeliveryBtn" type="button" onclick="saveDeliveryRecord()">SIMPAN REKOD</button>
+        
+      </div>
+    </div>
 
-        <!-- OPEN HOUSE RESULT -->
-        <div id="openHouseResult" class="panel hidden">
-          <div class="panel-heading">Maklumat Open House</div>
-          <div class="detail-card">
-            <div class="detail-row"><div class="detail-label">Open House ID</div><div id="ohDetailId" class="detail-value">-</div></div>
-            <div class="detail-row"><div class="detail-label">Nama Tuan Rumah</div><div id="ohDetailOwner" class="detail-value">-</div></div>
-            <div class="detail-row"><div class="detail-label">Unit Rumah</div><div id="ohDetailUnit" class="detail-value">-</div></div>
-            <div class="detail-row"><div class="detail-label">No. Telefon</div><div id="ohDetailPhone" class="detail-value">-</div></div>
-            <div class="detail-row"><div class="detail-label">Tarikh Open House</div><div id="ohDetailDate" class="detail-value">-</div></div>
-          </div>
-          <div class="section-subtitle">Maklumat Kenderaan</div>
-          <label for="ohPlateInput">Nombor Plat Kenderaan</label>
-          <input id="ohPlateInput" type="text" placeholder="Contoh: ABC1234" autocomplete="off" style="text-transform:uppercase">
-          <div id="ohLicenseArea" class="hidden">
-            <label for="ohLicensePhoto">Gambar depan lesen memandu</label>
-            <input id="ohLicensePhoto" type="file" accept="image/*">
-          </div>
-          <button id="ohRecordBtn" type="button" class="action-button button-green" onclick="recordOpenHouseScan()">REKOD PELAWAT</button>
-        </div>
+    <!-- CARI KENDERAAN: paparan UI, API carian belum wujud dalam kod asal -->
+    <div id="vehicleSearchCard" class="card hidden">
+      <div class="section-title">Cari Kenderaan</div>
+      <label for="vehicleSearchInput" style="display:block;margin-bottom:8px;color:#667085;font-size:13px;">Nombor plat kenderaan</label>
+      <input id="vehicleSearchInput" type="text" placeholder="Contoh: ABC1234" autocomplete="off" oninput="this.value=this.value.toUpperCase();">
+      <div class="message">Masukkan nombor plat untuk membuat carian. Sambungan fungsi carian akan dibuat apabila API carian kenderaan tersedia.</div>
+    </div>
 
-        <!-- VISITOR RESULT -->
-        <div id="visitorResult" class="panel hidden">
-          <div class="panel-heading">Maklumat Pelawat</div>
-          <div id="visitorStatus" class="status">-</div>
-          <div id="visitorStatusMessage" class="message hidden"></div>
-          <div class="detail-card">
-            <div class="detail-row"><div class="detail-label">Visitor ID</div><div id="detailVisitorId" class="detail-value">-</div></div>
-            <div class="detail-row"><div class="detail-label">Unit Rumah</div><div id="detailUnit" class="detail-value">-</div></div>
-            <div class="detail-row"><div class="detail-label">Nama Penduduk</div><div id="detailResident" class="detail-value">-</div></div>
-            <div class="detail-row"><div class="detail-label">No. Telefon</div><div id="detailPhone" class="detail-value">-</div></div>
-            <div class="detail-row"><div class="detail-label">Jenis Pelawat</div><div id="detailVisitorType" class="detail-value">-</div></div>
-            <div class="detail-row"><div class="detail-label">Nama Pelawat</div><div id="detailVisitorName" class="detail-value">-</div></div>
-            <div class="detail-row"><div class="detail-label">No. Plat</div><div id="detailPlate" class="detail-value">-</div></div>
-            <div class="detail-row"><div class="detail-label">Jenis Kenderaan</div><div id="detailVehicle" class="detail-value">-</div></div>
-            <div class="detail-row"><div class="detail-label">Tujuan Lawatan</div><div id="detailPurpose" class="detail-value">-</div></div>
-            <div class="detail-row"><div class="detail-label">Valid From</div><div id="detailValidFrom" class="detail-value">-</div></div>
-            <div class="detail-row"><div class="detail-label">Valid Until</div><div id="detailValidUntil" class="detail-value">-</div></div>
-          </div>
-          <div id="checkInArea" class="hidden">
-            <div id="visitorLicenseArea" class="hidden">
-              <label for="visitorLicensePhoto">Gambar depan lesen memandu (wajib untuk CHECK IN pertama)</label>
-              <input id="visitorLicensePhoto" type="file" accept="image/*">
-            </div>
-            <button id="checkInBtn" type="button" class="action-button button-green" onclick="checkInVisitor()">CHECK IN</button>
-          </div>
-          <div id="alreadyCheckedIn" class="message warning hidden">SUDAH CHECK IN</div>
-        </div>
-
-        <div id="globalMessage" class="message hidden"></div>
-      </section>
-
-      <!-- TAB 2: RECORD LICENSE -->
-      <section id="licensePanel" class="hidden">
-        <div id="deliveryCard" class="panel">
-          <div class="panel-heading">Record License</div>
-          <div class="panel-hint">Rekod maklumat syarikat penghantaran, nombor plat dan gambar lesen memandu.</div>
-          <button id="openDeliveryFormBtn" type="button" class="action-button button-teal" onclick="toggleDeliveryForm(true)">+ REKOD LESEN</button>
-
-          <div id="deliveryForm" style="margin-top:16px;">
-            <div class="section-subtitle">Maklumat Delivery</div>
-            <label for="deliveryCompany">Delivery Company</label>
-            <select id="deliveryCompany">
-              <option value="">Memuatkan senarai syarikat...</option>
-            </select>
-
-            <label for="deliveryPlate">No. Plate</label>
-            <input id="deliveryPlate" type="text" placeholder="Contoh: ABC1234" autocomplete="off" oninput="this.value = this.value.toUpperCase();" style="text-transform:uppercase">
-
-            <div id="deliveryLicenseArea" class="hidden">
-              <label for="deliveryLicensePhoto">Gambar depan lesen memandu</label>
-              <input id="deliveryLicensePhoto" type="file" accept="image/*">
-            </div>
-
-            <div id="deliveryFormMessage" class="message hidden"></div>
-            <button id="saveDeliveryBtn" type="button" class="action-button button-green" onclick="saveDeliveryRecord()">SIMPAN REKOD</button>
-            <button type="button" class="action-button button-secondary" onclick="toggleDeliveryForm(false)">TUTUP BORANG</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 3: CARI KENDERAAN -->
-      <section id="vehiclePanel" class="hidden">
-        <div class="panel">
-          <div class="panel-heading">Cari Kenderaan</div>
-          <div class="panel-hint">Carian nombor plat kenderaan berdaftar.</div>
-          <label for="vehicleSearchInput">Nombor Plat Kenderaan</label>
-          <input id="vehicleSearchInput" type="search" placeholder="Contoh: ABC1234" autocomplete="off" style="text-transform:uppercase">
-          <div class="message warning">Paparan carian disediakan. Fungsi carian memerlukan sambungan kepada API kenderaan berdaftar yang belum terdapat dalam kod asal.</div>
-        </div>
-      </section>
-
-      <div class="small-note">Alam Idaman Visitor Management System · PPAI</div>
-    </main>
+    <div class="small-note">Alam Idaman Visitor Management System</div>
   </div>
 
   <script>
-/* =========================================================
+    function navigateMenu(targetId, button) {
+      const isScan = targetId === 'scanSection';
+      const isLicense = targetId === 'deliveryCard';
+      const isVehicle = targetId === 'vehicleSearchCard';
+
+      // Tukar tab dalam ruang yang sama; bukan scroll ke bawah halaman.
+      document.getElementById('scanSection').classList.toggle('hidden', !isScan);
+      document.getElementById('visitorResult').classList.toggle('hidden', !isScan || !currentVisitor);
+      document.getElementById('openHouseResult').classList.toggle('hidden', !isScan || !document.getElementById('ohDetailId').textContent.trim() || document.getElementById('ohDetailId').textContent.trim() === '-');
+      document.getElementById('globalMessage').classList.toggle('hidden', !isScan || !document.getElementById('globalMessage').textContent.trim());
+      document.getElementById('deliveryCard').classList.toggle('hidden', !isLicense);
+      document.getElementById('vehicleSearchCard').classList.toggle('hidden', !isVehicle);
+
+      document.querySelectorAll('.menu button').forEach(function(item) {
+        item.classList.remove('active');
+        item.setAttribute('aria-pressed', 'false');
+      });
+      if (button) {
+        button.classList.add('active');
+        button.setAttribute('aria-pressed', 'true');
+      }
+
+      if (isLicense) {
+        document.getElementById('deliveryForm').classList.remove('hidden');
+        loadDeliveryCompanies();
+        loadDeliverySettings();
+      }
+      if (isScan && scanning) {
+        // Kamera kekal aktif hanya pada tab Imbas QR.
+      } else if (!isScan && scanning) {
+        stopScanner();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =========================================================
        API CONFIG
     ========================================================= */
 
@@ -794,7 +759,7 @@
       statusMessage.textContent = '';
 
       if (visitor.status === 'REJECTED') {
-        status.classList.add('status-expired');
+        status.classList.add('status-rejected');
         status.textContent = 'REJECTED';
         statusMessage.textContent =
           'Pelawat ini tidak dibenarkan masuk oleh tuan rumah. Sila hubungi tuan rumah untuk maklumat lanjut.';
@@ -1202,41 +1167,6 @@
       if (document.hidden && scanning) {
         stopScanner();
       }
-    });
-
-    /* =========================================================
-       MOBILE NAVIGATION - 3 MENU UTAMA
-    ========================================================= */
-    function showScannerTab(tab) {
-      const panels = {
-        scan: document.getElementById('scanPanel'),
-        license: document.getElementById('licensePanel'),
-        vehicle: document.getElementById('vehiclePanel')
-      };
-
-      const buttons = {
-        scan: document.getElementById('tabScan'),
-        license: document.getElementById('tabLicense'),
-        vehicle: document.getElementById('tabVehicle')
-      };
-
-      Object.keys(panels).forEach(function(key) {
-        panels[key].classList.toggle('hidden', key !== tab);
-        buttons[key].classList.toggle('active', key === tab);
-      });
-
-      if (tab !== 'scan' && scanning) {
-        stopScanner();
-      }
-
-      if (tab === 'license') {
-        loadDeliveryCompanies();
-        loadDeliverySettings();
-      }
-    }
-
-    document.getElementById('vehicleSearchInput').addEventListener('input', function() {
-      this.value = this.value.toUpperCase();
     });
   </script>
 </body>
