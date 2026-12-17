@@ -502,13 +502,30 @@
     ========================================================= */
 
     function resetVisitorInformation() {
+      // Reset status tanpa memadam struktur HTML di dalam #visitorStatus.
+      const status = document.getElementById('visitorStatus');
+      if (status) {
+        status.className = 'result-status status-valid';
+
+        const statusIcon = status.querySelector('.status-icon');
+        const statusTitle = status.querySelector('.status-title');
+        const statusSubtitle = status.querySelector('.status-subtitle');
+
+        if (statusIcon) statusIcon.textContent = '✓';
+        if (statusTitle) statusTitle.textContent = 'VALID';
+        if (statusSubtitle) statusSubtitle.textContent = 'Akses Dibenarkan';
+      }
+
+      const statusMessage = document.getElementById('visitorStatusMessage');
+      if (statusMessage) {
+        statusMessage.textContent = '';
+        statusMessage.classList.add('hidden');
+      }
+
+      const result = document.getElementById('visitorResult');
+      if (result) result.classList.add('hidden');
+
       currentVisitor = null;
-      document.getElementById('visitorResult').classList.add('hidden');
-      document.getElementById('visitorStatus').textContent = '-';
-      document.getElementById('alreadyCheckedIn').classList.add('hidden');
-      document.getElementById('checkInArea').classList.add('hidden');
-      document.getElementById('openHouseResult').classList.add('hidden');
-      document.getElementById('visitorIdInput').value = '';
     }
 
     /* =========================================================
