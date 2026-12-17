@@ -67,7 +67,7 @@
     .result-checkin .btn-checkin{margin:0;min-height:43px;padding:9px 12px;border-radius:9px;font-size:17px}
     .result-checkin .already-in{display:flex;align-items:center;justify-content:center;gap:9px;background:#16852f;color:#fff;border-radius:9px;padding:10px;font-size:17px;font-weight:900}
     .result-checkin .already-in .check{width:27px;height:27px;border-radius:50%;border:1px solid rgba(255,255,255,.5);display:inline-flex;align-items:center;justify-content:center}
-    .result-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:9px 8px 8px}
+    .result-actions{display:grid;grid-template-columns:1fr;gap:10px;margin:9px 8px 8px}
     .result-actions button{margin:0;min-height:40px;padding:8px 6px;border-radius:9px;font-size:12px;display:flex;align-items:center;justify-content:center;gap:5px}
     .result-actions .btn-record{background:#ececf3;color:#252a40}
     .result-actions .btn-new{background:var(--purple-light);color:var(--purple);border:1px solid #d9ceff}
@@ -201,6 +201,27 @@
             <div id="detailValidFrom" class="result-meta-value" style="font-size:10px;font-weight:600;color:#475067;"></div>
           </div>
         </div>
+        <div class="result-meta-item">
+          <span class="result-meta-icon" aria-hidden="true">👤</span>
+          <div>
+            <div class="result-label">Nama Owner</div>
+            <div id="detailResidentDisplay" class="result-meta-value">-</div>
+          </div>
+        </div>
+        <div class="result-meta-item">
+          <span class="result-meta-icon" aria-hidden="true">☎</span>
+          <div>
+            <div class="result-label">Telefon Owner</div>
+            <div id="detailPhoneDisplay" class="result-meta-value">-</div>
+          </div>
+        </div>
+        <div class="result-meta-item">
+          <span class="result-meta-icon" aria-hidden="true">🚘</span>
+          <div>
+            <div class="result-label">Jenis Kenderaan</div>
+            <div id="detailVehicleDisplay" class="result-meta-value">-</div>
+          </div>
+        </div>
       </div>
 
       <!-- Data tambahan dikekalkan untuk integrasi dan rujukan; tidak mengganggu susun atur utama -->
@@ -224,7 +245,6 @@
       </div>
 
       <div class="result-actions">
-        <button type="button" class="btn-record" onclick="showGlobalMessage('Rekod imbasan telah direkodkan secara automatik.', 'success')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg> &nbsp; Lihat Rekod</button>
         <button type="button" class="btn-new" onclick="startNewScan()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H4v4M16 3h4v4M4 16v4h4M20 16v4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="8" y="8" width="8" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="2"/></svg> &nbsp; Imbas Baharu</button>
       </div>
     </div>
@@ -833,11 +853,14 @@
       document.getElementById('detailUnit').textContent = value('unit', 'unitRumah', 'Unit Rumah');
       document.getElementById('detailResident').textContent = value('residentName', 'resident', 'Nama Penduduk');
       document.getElementById('detailPhone').textContent = value('phone', 'residentPhone', 'No. Telefon');
+      document.getElementById('detailResidentDisplay').textContent = value('residentName', 'resident', 'Nama Penduduk');
+      document.getElementById('detailPhoneDisplay').textContent = value('phone', 'residentPhone', 'No. Telefon');
       const visitorType = value('actualVisitorType', 'visitorType', 'jenisPelawat');
       document.getElementById('detailVisitorType').textContent = visitorType;
       document.getElementById('detailVisitorName').textContent = value('visitorName', 'name', 'Nama Pelawat');
       document.getElementById('detailPlate').textContent = value('plate', 'plateNumber', 'noPlate', 'No. Plat');
       document.getElementById('detailVehicle').textContent = value('vehicleType', 'vehicle', 'Jenis Kenderaan');
+      document.getElementById('detailVehicleDisplay').textContent = value('vehicleType', 'vehicle', 'Jenis Kenderaan');
       document.getElementById('detailPurpose').textContent = value('purpose', 'visitPurpose', 'Tujuan Lawatan');
       document.getElementById('detailValidFrom').textContent = '';
       document.getElementById('detailValidUntil').textContent =
