@@ -176,6 +176,49 @@
       word-break: break-word;
     }
 
+
+    /* Visitor result card - compact mobile layout based on approved reference */
+    #visitorResult{padding:0;overflow:hidden;border-radius:18px}
+    #visitorResult>.section-title{display:none}
+    .result-status{display:flex;align-items:center;gap:12px;margin:8px 8px 6px;padding:10px 14px;min-height:62px;border-radius:13px;background:#e5f7e9;color:#08752e}
+    .result-status .status-icon{width:48px;height:48px;flex:0 0 48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#168b38;color:#fff;font-size:30px;font-weight:900}
+    .result-status .status-copy{min-width:0;flex:1}
+    .result-status .status-title{font-size:23px;line-height:1;font-weight:900}
+    .result-status .status-subtitle{font-size:12px;font-weight:700;margin-top:5px}
+    .result-status .visitor-type{margin-left:auto;padding:6px 11px;border:1px solid #b9e8c2;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap}
+    .result-status.status-expired,.result-status.status-rejected{background:#fce8e6;color:#b42318}
+    .result-status.status-expired .status-icon,.result-status.status-rejected .status-icon{background:#c62828}
+    .result-person{display:grid;grid-template-columns:82px minmax(0,1fr);gap:10px;align-items:center;margin:6px 8px 0;padding:8px;border:1px solid #e3e5ee;border-radius:13px 13px 0 0;background:#fff}
+    .result-person-icon{height:58px;border-radius:9px;background:#f0f1f7;display:flex;align-items:center;justify-content:center;color:#293451}
+    .result-person-icon svg{width:42px;height:42px;display:block}
+    .result-person-info{min-width:0}
+    .result-label{font-size:10px;color:#667085;line-height:1.25}
+    .result-name{font-size:16px;font-weight:850;color:#171b2e;line-height:1.2;overflow-wrap:anywhere}
+    .result-purpose{font-size:13px;font-weight:750;color:#171b2e;line-height:1.25}
+    .result-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 8px;border:1px solid #e3e5ee;border-top:0;border-radius:0 0 13px 13px;background:#fff}
+    .result-meta-item{min-width:0;padding:9px 7px;display:flex;gap:6px;align-items:flex-start;border-right:1px solid #e3e5ee}
+    .result-meta-item:last-child{border-right:0}
+    .result-meta-icon{font-size:19px;line-height:1.2;flex:0 0 auto;color:#293451}
+    .result-meta-icon svg{width:21px;height:21px;display:block}
+    .result-meta-value{font-size:12px;font-weight:850;color:#171b2e;line-height:1.25;overflow-wrap:anywhere}
+    .result-checkin{margin:9px 8px 0}
+    .result-checkin .btn-checkin{margin:0;min-height:43px;padding:9px 12px;border-radius:9px;font-size:17px}
+    .result-checkin .already-in{display:flex;align-items:center;justify-content:center;gap:9px;background:#16852f;color:#fff;border-radius:9px;padding:10px;font-size:17px;font-weight:900}
+    .result-checkin .already-in .check{width:27px;height:27px;border-radius:50%;border:1px solid rgba(255,255,255,.5);display:inline-flex;align-items:center;justify-content:center}
+    .result-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:9px 8px 8px}
+    .result-actions button{margin:0;min-height:40px;padding:8px 6px;border-radius:9px;font-size:12px;display:flex;align-items:center;justify-content:center;gap:5px}
+    .result-actions .btn-record{background:#ececf3;color:#252a40}
+    .result-actions .btn-new{background:#eee9ff;color:#6845c7;border:1px solid #d9ceff}
+    .result-actions button svg{width:17px;height:17px;vertical-align:middle;display:inline-block}
+    #visitorStatusMessage{margin:7px 8px 0;padding:8px;font-size:11px}
+    #visitorLicenseArea{padding:0 8px}
+    @media(max-width:360px){
+      .result-person{grid-template-columns:68px minmax(0,1fr)}
+      .result-meta-item{padding:8px 5px;gap:4px}
+      .result-meta-value{font-size:11px}
+      .result-meta-icon svg{width:18px;height:18px}
+    }
+
     .hidden {
       display: none !important;
     }
@@ -261,77 +304,70 @@
 
     <!-- VISITOR RESULT -->
     <div id="visitorResult" class="card hidden">
-      <div class="section-title">Visitor Information</div>
-      <div id="visitorStatus" class="status">-</div>
+      <div id="visitorStatus" class="result-status">
+        <span class="status-icon">✓</span>
+        <span class="status-copy">
+          <span class="status-title">VALID</span>
+          <span class="status-subtitle">Akses Dibenarkan</span>
+        </span>
+        <span id="resultVisitorType" class="visitor-type">Pelawat</span>
+      </div>
       <div id="visitorStatusMessage" class="message hidden"></div>
 
-      <div class="detail-row">
-        <div class="detail-label">Visitor ID</div>
-        <div id="detailVisitorId" class="detail-value">-</div>
-      </div>
-
-      <div class="detail-row">
-        <div class="detail-label">Unit Rumah</div>
-        <div id="detailUnit" class="detail-value">-</div>
-      </div>
-
-      <div class="detail-row">
-        <div class="detail-label">Nama Penduduk</div>
-        <div id="detailResident" class="detail-value">-</div>
-      </div>
-
-      <div class="detail-row">
-        <div class="detail-label">No. Telefon</div>
-        <div id="detailPhone" class="detail-value">-</div>
-      </div>
-
-      <div class="detail-row">
-        <div class="detail-label">Jenis Pelawat</div>
-        <div id="detailVisitorType" class="detail-value">-</div>
-      </div>
-
-      <div class="detail-row">
-        <div class="detail-label">Nama Pelawat</div>
-        <div id="detailVisitorName" class="detail-value">-</div>
-      </div>
-
-      <div class="detail-row">
-        <div class="detail-label">No. Plat</div>
-        <div id="detailPlate" class="detail-value">-</div>
-      </div>
-
-      <div class="detail-row">
-        <div class="detail-label">Jenis Kenderaan</div>
-        <div id="detailVehicle" class="detail-value">-</div>
-      </div>
-
-      <div class="detail-row">
-        <div class="detail-label">Tujuan Lawatan</div>
-        <div id="detailPurpose" class="detail-value">-</div>
-      </div>
-
-      <div class="detail-row">
-        <div class="detail-label">Valid From</div>
-        <div id="detailValidFrom" class="detail-value">-</div>
-      </div>
-
-      <div class="detail-row">
-        <div class="detail-label">Valid Until</div>
-        <div id="detailValidUntil" class="detail-value">-</div>
-      </div>
-
-      <!-- CHECK IN -->
-      <div id="checkInArea" class="hidden">
-        <div id="visitorLicenseArea" class="hidden">
-          <label for="visitorLicensePhoto" style="display:block;margin:12px 0 6px;">Gambar depan lesen memandu (wajib untuk CHECK IN pertama)</label>
-          <input id="visitorLicensePhoto" type="file" accept="image/*" style="width:100%;margin-bottom:12px;">
+      <div class="result-person">
+        <div class="result-person-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><circle cx="24" cy="14" r="8" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M9 41c0-9 6-14 15-14s15 5 15 14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
         </div>
-        <button id="checkInBtn" type="button" class="btn-checkin" onclick="checkInVisitor()">CHECK IN</button>
+        <div class="result-person-info">
+          <div class="result-label">Nama Pelawat</div>
+          <div id="detailVisitorName" class="result-name">-</div>
+          <div class="result-label" style="margin-top:4px;">Tujuan Lawatan</div>
+          <div id="detailPurpose" class="result-purpose">-</div>
+        </div>
       </div>
 
-      <!-- ALREADY CHECKED IN -->
-      <div id="alreadyCheckedIn" class="message warning hidden">
-        SUDAH CHECK IN
+      <div class="result-meta">
+        <div class="result-meta-item">
+          <span class="result-meta-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 21v-7h6v7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+          <div><div class="result-label">Unit Rumah</div><div id="detailUnit" class="result-meta-value">-</div></div>
+        </div>
+        <div class="result-meta-item">
+          <span class="result-meta-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 13l1.5-5h15L21 13v6h-2v-2H5v2H3zM6 8l1-3h10l1 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="13" r="1.4" fill="currentColor"/><circle cx="17" cy="13" r="1.4" fill="currentColor"/></svg></span>
+          <div><div class="result-label">No. Plat</div><div id="detailPlate" class="result-meta-value">-</div></div>
+        </div>
+        <div class="result-meta-item">
+          <span class="result-meta-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 3v4M17 3v4M3 10h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <div><div class="result-label">Tempoh Sah</div><div id="detailValidUntil" class="result-meta-value">-</div></div>
+        </div>
+      </div>
+
+      <!-- Hidden compatibility fields retained for existing JavaScript -->
+      <div class="hidden" aria-hidden="true">
+        <span id="detailVisitorId">-</span><span id="detailResident">-</span>
+        <span id="detailPhone">-</span><span id="detailVisitorType">-</span>
+        <span id="detailVehicle">-</span><span id="detailValidFrom">-</span>
+      </div>
+
+      <div class="result-checkin">
+        <div id="alreadyCheckedIn" class="already-in hidden"><span class="check">✓</span><span>IN</span></div>
+        <div id="checkInArea" class="hidden">
+          <div id="visitorLicenseArea" class="hidden">
+            <label for="visitorLicensePhoto" style="display:block;margin:8px 0 6px;font-size:11px;">Gambar depan lesen memandu (wajib untuk CHECK IN pertama)</label>
+            <input id="visitorLicensePhoto" type="file" accept="image/*" style="width:100%;margin-bottom:8px;">
+          </div>
+          <button id="checkInBtn" type="button" class="btn-checkin" onclick="checkInVisitor()">✓ &nbsp; CHECK IN</button>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" class="btn-record" onclick="showGlobalMessage('Rekod imbasan telah direkodkan secara automatik.', 'success')">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg>
+          Lihat Rekod
+        </button>
+        <button type="button" class="btn-new" onclick="startNewScan()">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H4v4M16 3h4v4M4 16v4h4M20 16v4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="8" y="8" width="8" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          Imbas Baharu
+        </button>
       </div>
     </div>
 
@@ -571,7 +607,12 @@
     function resetVisitorInformation() {
       currentVisitor = null;
       document.getElementById('visitorResult').classList.add('hidden');
-      document.getElementById('visitorStatus').textContent = '-';
+      const status = document.getElementById('visitorStatus');
+      status.className = 'result-status';
+      status.querySelector('.status-icon').textContent = '✓';
+      status.querySelector('.status-title').textContent = '-';
+      status.querySelector('.status-subtitle').textContent = '';
+      document.getElementById('visitorStatusMessage').classList.add('hidden');
       document.getElementById('alreadyCheckedIn').classList.add('hidden');
       document.getElementById('checkInArea').classList.add('hidden');
       document.getElementById('openHouseResult').classList.add('hidden');
@@ -825,46 +866,84 @@
        DISPLAY VISITOR
     ========================================================= */
 
+    function formatValidUntil(value) {
+      if (!value) return '-';
+      const raw = String(value).trim();
+      let day, month, year;
+      let match = raw.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})/);
+      if (match) {
+        day = Number(match[1]); month = Number(match[2]); year = Number(match[3]);
+      } else {
+        match = raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+        if (match) {
+          year = Number(match[1]); month = Number(match[2]); day = Number(match[3]);
+        } else {
+          const parsed = new Date(raw);
+          if (Number.isNaN(parsed.getTime())) return raw;
+          day = parsed.getDate(); month = parsed.getMonth() + 1; year = parsed.getFullYear();
+        }
+      }
+      const months = ['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogos','Sep','Okt','Nov','Dis'];
+      return month >= 1 && month <= 12 ? day + ' ' + months[month - 1] + ' ' + year : raw;
+    }
+
+    function startNewScan() {
+      resetVisitorInformation();
+      document.getElementById('globalMessage').classList.add('hidden');
+      if (scanning) {
+        stopScanner().then(function() { startScanner(); });
+      } else {
+        startScanner();
+      }
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+
     function displayVisitor(visitor) {
       document.getElementById('visitorResult').classList.remove('hidden');
-
       document.getElementById('detailVisitorId').textContent = visitor.visitorId || '-';
       document.getElementById('detailUnit').textContent = visitor.unit || '-';
       document.getElementById('detailResident').textContent = visitor.residentName || '-';
       document.getElementById('detailPhone').textContent = visitor.phone || '-';
-      document.getElementById('detailVisitorType').textContent =
-        visitor.actualVisitorType || visitor.visitorType || '-';
+      const visitorType = visitor.actualVisitorType || visitor.visitorType || '-';
+      document.getElementById('detailVisitorType').textContent = visitorType;
+      document.getElementById('resultVisitorType').textContent = visitorType;
       document.getElementById('detailVisitorName').textContent = visitor.visitorName || '-';
       document.getElementById('detailPlate').textContent = visitor.plate || '-';
       document.getElementById('detailVehicle').textContent = visitor.vehicleType || '-';
       document.getElementById('detailPurpose').textContent = visitor.purpose || '-';
       document.getElementById('detailValidFrom').textContent = visitor.validFrom || '-';
-      document.getElementById('detailValidUntil').textContent = visitor.validUntil || '-';
+      document.getElementById('detailValidUntil').textContent = formatValidUntil(visitor.validUntil);
 
       const status = document.getElementById('visitorStatus');
       const statusMessage = document.getElementById('visitorStatusMessage');
-
-      status.className = 'status';
+      const statusIcon = status.querySelector('.status-icon');
+      const statusTitle = status.querySelector('.status-title');
+      const statusSubtitle = status.querySelector('.status-subtitle');
+      status.className = 'result-status';
       statusMessage.className = 'message hidden';
       statusMessage.textContent = '';
 
       if (visitor.status === 'REJECTED') {
-        status.classList.add('status-expired');
-        status.textContent = 'REJECTED';
-        statusMessage.textContent =
-          'Pelawat ini tidak dibenarkan masuk oleh tuan rumah. Sila hubungi tuan rumah untuk maklumat lanjut.';
+        status.classList.add('status-rejected');
+        statusIcon.textContent = '!';
+        statusTitle.textContent = 'REJECTED';
+        statusSubtitle.textContent = 'Akses Tidak Dibenarkan';
+        statusMessage.textContent = 'Pelawat ini tidak dibenarkan masuk oleh tuan rumah. Sila hubungi tuan rumah untuk maklumat lanjut.';
         statusMessage.classList.add('error');
         statusMessage.classList.remove('hidden');
       } else if (visitor.status === 'EXPIRED') {
         status.classList.add('status-expired');
-        status.textContent = 'EXPIRED';
-        statusMessage.textContent =
-          'QR Code ini telah tamat tempoh. Sila minta tuan rumah membuat pendaftaran pelawat baharu.';
+        statusIcon.textContent = '!';
+        statusTitle.textContent = 'EXPIRED';
+        statusSubtitle.textContent = 'QR Code Tamat Tempoh';
+        statusMessage.textContent = 'QR Code ini telah tamat tempoh. Sila minta tuan rumah membuat pendaftaran pelawat baharu.';
         statusMessage.classList.add('error');
         statusMessage.classList.remove('hidden');
       } else {
         status.classList.add('status-valid');
-        status.textContent = 'VALID';
+        statusIcon.textContent = '✓';
+        statusTitle.textContent = 'VALID';
+        statusSubtitle.textContent = 'Akses Dibenarkan';
         statusMessage.textContent = 'Pelawat dibenarkan masuk.';
         statusMessage.classList.add('success');
         statusMessage.classList.remove('hidden');
@@ -872,19 +951,11 @@
 
       const checkInArea = document.getElementById('checkInArea');
       const alreadyCheckedIn = document.getElementById('alreadyCheckedIn');
-
       checkInArea.classList.add('hidden');
       alreadyCheckedIn.classList.add('hidden');
-
-      if (visitor.status === 'REJECTED' || visitor.status === 'EXPIRED') {
-        return;
-      }
-
-      if (visitor.checkedIn) {
-        alreadyCheckedIn.classList.remove('hidden');
-      } else {
-        checkInArea.classList.remove('hidden');
-      }
+      if (visitor.status === 'REJECTED' || visitor.status === 'EXPIRED') return;
+      if (visitor.checkedIn) alreadyCheckedIn.classList.remove('hidden');
+      else checkInArea.classList.remove('hidden');
     }
 
     /* =========================================================
