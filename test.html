@@ -36,123 +36,44 @@
     .status-valid{background:var(--green-light);color:#08752e;border:1px solid #c6efcf}.status-expired,.status-rejected{background:var(--red-light);color:#b42318;border:1px solid #ffd2d2}
     .detail-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
     .detail-row:last-of-type{border-bottom:0}.detail-label{color:var(--muted);flex:0 0 42%;font-size:13px}.detail-value{font-weight:750;text-align:right;word-break:break-word;color:#202642;font-size:14px}
-    /* Hasil carian dipersembahkan sebagai kad moden */
-    #visitorResult,#openHouseResult{border-radius:22px;padding:18px}
-    #visitorResult .section-title,#openHouseResult .section-title{font-size:18px}
-    #visitorStatus{display:flex;align-items:center;justify-content:center;gap:9px;min-height:66px}
-    #visitorStatus.status-valid:before{content:'✓';display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#15933f;color:#fff;font-size:22px}
-    #visitorStatus.status-expired:before{content:'!';display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#c62828;color:#fff;font-size:20px}
-    #visitorResult .detail-row:nth-of-type(9){background:#f6f7fb;border:0;border-radius:14px;padding:15px;margin:8px 0}
-    #visitorResult .detail-row:nth-of-type(9) .detail-label{font-size:12px}
-    #visitorResult .detail-row:nth-of-type(9) .detail-value{font-size:18px;color:#171b3b}
-    #visitorResult .detail-row:nth-of-type(5),#visitorResult .detail-row:nth-of-type(10),#visitorResult .detail-row:nth-of-type(13),#visitorResult .detail-row:nth-of-type(14){background:#f7f8fc;border-radius:12px;padding:11px;margin:5px 0;border:0}
-    #visitorResult .detail-row:nth-of-type(5),#visitorResult .detail-row:nth-of-type(10){display:inline-flex;width:49%;vertical-align:top;flex-direction:column;gap:5px}
-    #visitorResult .detail-row:nth-of-type(13),#visitorResult .detail-row:nth-of-type(14){display:inline-flex;width:49%;vertical-align:top;flex-direction:column;gap:5px}
-    #visitorResult .detail-row:nth-of-type(5) .detail-label,#visitorResult .detail-row:nth-of-type(10) .detail-label,#visitorResult .detail-row:nth-of-type(13) .detail-label,#visitorResult .detail-row:nth-of-type(14) .detail-label{flex:auto}
-    #visitorResult .detail-row:nth-of-type(5) .detail-value,#visitorResult .detail-row:nth-of-type(10) .detail-value,#visitorResult .detail-row:nth-of-type(13) .detail-value,#visitorResult .detail-row:nth-of-type(14) .detail-value{text-align:left;font-size:14px}
+
+    /* Visitor result: susunan mengikut rujukan pengguna */
+    #visitorResult{padding:0;overflow:hidden;border-radius:18px}
+    #visitorResult .section-title{display:none}
+    .result-status{display:flex;align-items:center;gap:12px;margin:8px 8px 6px;padding:10px 14px;min-height:62px;border-radius:13px;background:var(--green-light);color:#08752e}
+    .result-status .status-icon{width:48px;height:48px;flex:0 0 48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#168b38;color:#fff;font-size:30px;font-weight:900}
+    .result-status .status-copy{min-width:0;flex:1}
+    .result-status .status-title{font-size:23px;line-height:1;font-weight:900;letter-spacing:.2px}
+    .result-status .status-subtitle{font-size:12px;font-weight:700;margin-top:5px}
+    .result-status .visitor-type{margin-left:auto;padding:6px 11px;border:1px solid #b9e8c2;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap}
+    .result-status.status-expired,.result-status.status-rejected{background:var(--red-light);color:#b42318}
+    .result-status.status-expired .status-icon,.result-status.status-rejected .status-icon{background:#c62828}
+    .result-person{display:grid;grid-template-columns:82px minmax(0,1fr);gap:10px;align-items:center;margin:6px 8px 0;padding:8px;border:1px solid var(--line);border-radius:13px 13px 0 0;background:#fff}
+    .result-person-icon{height:58px;border-radius:9px;background:#f0f1f7;display:flex;align-items:center;justify-content:center;color:#293451;font-size:36px}
+    .result-person-info{min-width:0}
+    .result-label{font-size:10px;color:#667085;line-height:1.25}
+    .result-name{font-size:16px;font-weight:850;color:#171b2e;line-height:1.2;overflow-wrap:anywhere}
+    .result-purpose{font-size:13px;font-weight:750;color:#171b2e;line-height:1.25}
+    .result-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 8px;border:1px solid var(--line);border-top:0;border-radius:0 0 13px 13px;background:#fff}
+    .result-meta-item{min-width:0;padding:9px 7px;display:flex;gap:6px;align-items:flex-start;border-right:1px solid var(--line)}
+    .result-meta-item:last-child{border-right:0}
+    .result-meta-icon{font-size:19px;line-height:1.2;flex:0 0 auto;color:#293451}
+    .result-meta-value{font-size:12px;font-weight:850;color:#171b2e;line-height:1.25;overflow-wrap:anywhere}
+    .result-meta-value small{display:block;font-size:10px;font-weight:600;color:#475067;margin-top:2px}
+    .result-checkin{margin:9px 8px 0}
+    .result-checkin .btn-checkin{margin:0;min-height:43px;padding:9px 12px;border-radius:9px;font-size:17px}
+    .result-checkin .already-in{display:flex;align-items:center;justify-content:center;gap:9px;background:#16852f;color:#fff;border-radius:9px;padding:10px;font-size:17px;font-weight:900}
+    .result-checkin .already-in .check{width:27px;height:27px;border-radius:50%;border:1px solid rgba(255,255,255,.5);display:inline-flex;align-items:center;justify-content:center}
+    .result-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:9px 8px 8px}
+    .result-actions button{margin:0;min-height:40px;padding:8px 6px;border-radius:9px;font-size:12px}
+    .result-actions .btn-record{background:#ececf3;color:#252a40}
+    .result-actions .btn-new{background:var(--purple-light);color:var(--purple);border:1px solid #d9ceff}
+    #visitorStatusMessage{margin:7px 8px 0;padding:8px;font-size:11px}
+    #visitorLicenseArea{padding:0 8px}
+    #visitorLicensePhoto{margin-bottom:8px}
     .hidden{display:none!important}#deliveryCard{margin-top:14px}.small-note{margin:18px 0 5px;text-align:center;color:#8a90a2;font-size:11px;line-height:1.5}
     .primary-action{background:var(--purple-light);color:var(--purple)}
     @media(max-width:380px){.container{padding-left:10px;padding-right:10px}.header{margin-left:-10px;margin-right:-10px}.card{padding:14px}.detail-label{flex-basis:39%}#visitorResult .detail-row:nth-of-type(5),#visitorResult .detail-row:nth-of-type(10),#visitorResult .detail-row:nth-of-type(13),#visitorResult .detail-row:nth-of-type(14){width:48.5%}}
-
-    /* ===== MOBILE DESIGN: MATCH REFERENCE ===== */
-    body{background:#f4f5fa;color:#10162e}
-    .container{max-width:560px;padding:0 12px 24px}
-    .header{margin:0 -12px 0;padding:24px 18px 22px;border-radius:0 0 22px 22px;background:linear-gradient(115deg,#191a3c,#252044);display:flex;align-items:center;gap:12px;min-height:112px}
-    .logo{width:56px;height:56px;flex:0 0 56px;border-radius:0;background:transparent;padding:0;object-fit:contain}
-    .header-title{font-size:20px;font-weight:800;color:#fff}
-    .subtitle{font-size:13px;color:#fff;margin-top:4px}
-    .header-divider{height:56px;width:1px;background:rgba(255,255,255,.45);margin:0 3px}
-    .header-product{font-size:19px;line-height:1.15;font-weight:800;color:#fff}
-    .header-product small{display:block;font-size:13px;font-weight:500;margin-top:5px}
-    .header-menu{margin-left:auto;color:#fff;font-size:29px;line-height:1}
-    .menu{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 16px}
-    .menu button{min-height:82px;border:0;border-radius:15px;background:#e9eaf1;color:#10162e;font-size:14px;font-weight:800;padding:9px 4px;box-shadow:none}
-    .menu button.active{background:#6137c5;color:#fff;box-shadow:none}
-    .menu-icon{font-size:27px;margin-bottom:5px;line-height:1.1}
-    .card{border-radius:18px;box-shadow:none;border:1px solid #e6e8ef;padding:14px;margin:12px 0}
-    #scanSection{padding:0;border:0;background:transparent;box-shadow:none;margin:0}
-    #scanSection .section-title{display:none}
-    #reader{width:100%;min-height:390px;height:390px;border-radius:20px;background:#171717;position:relative;overflow:hidden}
-    #reader video{width:100%!important;height:100%!important;object-fit:cover;border-radius:20px}
-    #reader img{object-fit:cover}
-    #reader__dashboard{padding:8px!important}
-    #scannerMessage{margin:0;border-radius:0 0 14px 14px;font-size:12px}
-    #scanSection .camera-hint{position:absolute;z-index:4;top:14px;left:8px;right:8px;text-align:center;color:white;font-weight:800;font-size:16px;text-shadow:0 1px 4px #000}
-    #scanSection .camera-frame{pointer-events:none;position:absolute;z-index:4;inset:78px 19% 72px;border:4px solid transparent;border-radius:18px}
-    #scanSection .camera-frame:before{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:4px;background:#20ef39;box-shadow:0 0 12px #20ef39}
-    #scanSection .camera-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 4px 0}
-    #scanSection .camera-controls button{margin:0;min-height:48px}
-    #startBtn{background:#6137c5}#stopBtn{background:#e53935}
-    #visitorResult,#openHouseResult{padding:14px;border-radius:20px;background:#fff;border:1px solid #e6e8ef}
-    #visitorResult>.section-title{font-size:0;margin:0}
-    #visitorStatus{min-height:110px;display:flex;justify-content:flex-start;align-items:center;text-align:left;padding:18px 18px 18px 82px;position:relative;font-size:30px;margin:0 0 12px;border:0;border-radius:17px;background:#e4f9e8;color:#08752e}
-    #visitorStatus:before{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:60px!important;height:60px!important;font-size:38px!important;background:#169b37!important}
-    #visitorStatus.status-valid:after{content:"Akses Dibenarkan";position:absolute;left:82px;top:63px;font-size:15px;font-weight:700;color:#08752e}
-    #visitorStatus.status-expired,#visitorStatus.status-rejected{background:#ffebee;color:#b42318}
-    #visitorStatus.status-expired:after,#visitorStatus.status-rejected:after{content:"Akses Tidak Dibenarkan";position:absolute;left:82px;top:63px;font-size:13px;font-weight:700;color:#b42318}
-    #visitorStatusMessage{margin:0 0 10px}
-    #visitorResult .detail-row{border:0;margin:0;padding:7px 4px;display:flex;align-items:center;gap:8px}
-    #visitorResult .detail-label{flex:0 0 40%;font-size:12px}
-    #visitorResult .detail-value{font-size:14px;text-align:right}
-    #visitorResult .detail-row:nth-of-type(8){background:#f7f8fc;border-radius:14px;padding:13px;margin:0 0 10px}
-    #visitorResult .detail-row:nth-of-type(8) .detail-label{font-size:12px}
-    #visitorResult .detail-row:nth-of-type(8) .detail-value{text-align:left;font-size:17px}
-    #visitorResult .detail-row:nth-of-type(2),#visitorResult .detail-row:nth-of-type(3),#visitorResult .detail-row:nth-of-type(4),#visitorResult .detail-row:nth-of-type(5),#visitorResult .detail-row:nth-of-type(7){display:none}
-    #visitorResult .detail-row:nth-of-type(6),#visitorResult .detail-row:nth-of-type(9){display:flex;background:#f7f8fc;border-radius:12px;padding:10px;margin:5px 0;flex-direction:column;align-items:flex-start;gap:3px}
-    #visitorResult .detail-row:nth-of-type(6) .detail-label,#visitorResult .detail-row:nth-of-type(9) .detail-label{flex:auto}
-    #visitorResult .detail-row:nth-of-type(6) .detail-value,#visitorResult .detail-row:nth-of-type(9) .detail-value{text-align:left;font-size:16px}
-    #visitorResult .detail-row:nth-of-type(10),#visitorResult .detail-row:nth-of-type(11){display:inline-flex;vertical-align:top;width:49%;flex-direction:column;align-items:flex-start;background:#f7f8fc;border-radius:12px;padding:10px;margin:4px 0;gap:4px}
-    #visitorResult .detail-row:nth-of-type(10) .detail-label,#visitorResult .detail-row:nth-of-type(11) .detail-label{flex:auto}
-    #visitorResult .detail-row:nth-of-type(10) .detail-value,#visitorResult .detail-row:nth-of-type(11) .detail-value{text-align:left}
-    #checkInArea{margin-top:10px}
-    #checkInBtn{min-height:58px;border-radius:12px;font-size:20px;background:#16852e}
-    #alreadyCheckedIn{font-weight:900;font-size:18px}
-    #globalMessage{margin:10px 0}
-    #openHouseResult .detail-row{padding:10px 2px}
-    #deliveryCard,#vehicleSearchCard{min-height:300px;padding:20px}
-    .small-note{padding:12px 0}
-    @media(max-width:390px){
-      .header{gap:8px;padding-left:13px;padding-right:13px}
-      .logo{width:46px;height:46px;flex-basis:46px}
-      .header-title,.header-product{font-size:16px}
-      .subtitle,.header-product small{font-size:11px}
-      #reader{height:340px;min-height:340px}
-      #visitorStatus{font-size:25px}
-    }
-
-
-    /* Exact field mapping for the result card */
-    #visitorResult .detail-row:has(#detailVisitorId),
-    #visitorResult .detail-row:has(#detailResident),
-    #visitorResult .detail-row:has(#detailPhone),
-    #visitorResult .detail-row:has(#detailVisitorType),
-    #visitorResult .detail-row:has(#detailVehicle),
-    #visitorResult .detail-row:has(#detailValidFrom){display:none!important}
-    #visitorResult .detail-row:has(#detailVisitorName),
-    #visitorResult .detail-row:has(#detailPurpose){
-      display:flex!important;flex-direction:column;align-items:flex-start;gap:3px;
-      background:#f7f8fc;border-radius:0;padding:5px 10px;margin:0;border:0
-    }
-    #visitorResult .detail-row:has(#detailVisitorName){padding-top:12px;border-radius:14px 14px 0 0}
-    #visitorResult .detail-row:has(#detailPurpose){padding-bottom:12px;border-radius:0 0 14px 14px;margin-bottom:9px}
-    #visitorResult .detail-row:has(#detailVisitorName) .detail-label,
-    #visitorResult .detail-row:has(#detailPurpose) .detail-label{flex:auto}
-    #visitorResult .detail-row:has(#detailVisitorName) .detail-value,
-    #visitorResult .detail-row:has(#detailPurpose) .detail-value{text-align:left;font-size:17px}
-    #visitorResult .detail-row:has(#detailUnit),
-    #visitorResult .detail-row:has(#detailPlate),
-    #visitorResult .detail-row:has(#detailValidUntil){
-      display:inline-flex!important;vertical-align:top;width:32.5%;min-height:88px;
-      flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;
-      background:#f7f8fc;border:0;border-radius:12px;padding:9px 7px;margin:3px 0
-    }
-    #visitorResult .detail-row:has(#detailUnit) .detail-label,
-    #visitorResult .detail-row:has(#detailPlate) .detail-label,
-    #visitorResult .detail-row:has(#detailValidUntil) .detail-label{flex:auto}
-    #visitorResult .detail-row:has(#detailUnit) .detail-value,
-    #visitorResult .detail-row:has(#detailPlate) .detail-value,
-    #visitorResult .detail-row:has(#detailValidUntil) .detail-value{text-align:left;font-size:13px}
-
   </style>
 </head>
 
@@ -164,11 +85,8 @@
       <img src="logo.png" alt="Alam Idaman" class="logo">
       <div>
         <div class="header-title">Alam Idaman</div>
-        <div class="subtitle">Taman Tasik Puchong</div>
+        <div class="subtitle">VMS Scanner · Taman Tasik Puchong</div>
       </div>
-      <div class="header-divider"></div>
-      <div class="header-product">VMS Scanner<small>PPAI Alam Idaman</small></div>
-      <div class="header-menu" aria-hidden="true">☰</div>
     </div>
 
     <!-- 3 MENU UTAMA -->
@@ -180,14 +98,13 @@
 
     <!-- QR SCANNER -->
     <div class="card" id="scanSection">
-      <div class="camera-hint">▣ &nbsp; Halakan kamera ke Kod QR</div>
+      <div class="section-title">Scan Visitor QR</div>
       <div id="reader"></div>
-      <div class="camera-frame"></div>
-      <div id="scannerMessage" class="message">Tekan IMBAS untuk mengaktifkan kamera QR Visitor Pass.</div>
-      <div class="camera-controls">
-        <button id="startBtn" type="button" onclick="startScanner()">IMBAS QR</button>
-        <button id="stopBtn" type="button" class="btn-stop" onclick="stopScanner()" disabled>HENTI IMBAS</button>
+      <div id="scannerMessage" class="message">
+        Tekan START CAMERA untuk scan QR Visitor Pass.
       </div>
+      <button id="startBtn" type="button" onclick="startScanner()">START CAMERA</button>
+      <button id="stopBtn" type="button" class="btn-stop" onclick="stopScanner()" disabled>STOP CAMERA</button>
     </div>
 
     <!-- Hidden reference field used internally by existing QR/Open House logic -->
@@ -236,77 +153,74 @@
 
     <!-- VISITOR RESULT -->
     <div id="visitorResult" class="card hidden">
-      <div class="section-title">Visitor Information</div>
-      <div id="visitorStatus" class="status">-</div>
+      <div id="visitorStatus" class="result-status status-valid">
+        <span class="status-icon">✓</span>
+        <span class="status-copy">
+          <span class="status-title">VALID</span>
+          <span class="status-subtitle">Akses Dibenarkan</span>
+        </span>
+        <span id="resultVisitorType" class="visitor-type">Pelawat</span>
+      </div>
       <div id="visitorStatusMessage" class="message hidden"></div>
 
-      <div class="detail-row">
-        <div class="detail-label">Visitor ID</div>
-        <div id="detailVisitorId" class="detail-value">-</div>
-      </div>
-
-      <div class="detail-row">
-        <div class="detail-label">Unit Rumah</div>
-        <div id="detailUnit" class="detail-value">-</div>
-      </div>
-
-      <div class="detail-row">
-        <div class="detail-label">Nama Penduduk</div>
-        <div id="detailResident" class="detail-value">-</div>
-      </div>
-
-      <div class="detail-row">
-        <div class="detail-label">No. Telefon</div>
-        <div id="detailPhone" class="detail-value">-</div>
-      </div>
-
-      <div class="detail-row">
-        <div class="detail-label">Jenis Pelawat</div>
-        <div id="detailVisitorType" class="detail-value">-</div>
-      </div>
-
-      <div class="detail-row">
-        <div class="detail-label">Nama Pelawat</div>
-        <div id="detailVisitorName" class="detail-value">-</div>
-      </div>
-
-      <div class="detail-row">
-        <div class="detail-label">No. Plat</div>
-        <div id="detailPlate" class="detail-value">-</div>
-      </div>
-
-      <div class="detail-row">
-        <div class="detail-label">Jenis Kenderaan</div>
-        <div id="detailVehicle" class="detail-value">-</div>
-      </div>
-
-      <div class="detail-row">
-        <div class="detail-label">Tujuan Lawatan</div>
-        <div id="detailPurpose" class="detail-value">-</div>
-      </div>
-
-      <div class="detail-row">
-        <div class="detail-label">Valid From</div>
-        <div id="detailValidFrom" class="detail-value">-</div>
-      </div>
-
-      <div class="detail-row">
-        <div class="detail-label">Valid Until</div>
-        <div id="detailValidUntil" class="detail-value">-</div>
-      </div>
-
-      <!-- CHECK IN -->
-      <div id="checkInArea" class="hidden">
-        <div id="visitorLicenseArea" class="hidden">
-          <label for="visitorLicensePhoto" style="display:block;margin:12px 0 6px;">Gambar depan lesen memandu (wajib untuk CHECK IN pertama)</label>
-          <input id="visitorLicensePhoto" type="file" accept="image/*" style="width:100%;margin-bottom:12px;">
+      <div class="result-person">
+        <div class="result-person-icon" aria-hidden="true">♙</div>
+        <div class="result-person-info">
+          <div class="result-label">Nama Pelawat</div>
+          <div id="detailVisitorName" class="result-name">-</div>
+          <div class="result-label" style="margin-top:4px;">Tujuan Lawatan</div>
+          <div id="detailPurpose" class="result-purpose">-</div>
         </div>
-        <button id="checkInBtn" type="button" class="btn-checkin" onclick="checkInVisitor()">CHECK IN</button>
       </div>
 
-      <!-- ALREADY CHECKED IN -->
-      <div id="alreadyCheckedIn" class="message warning hidden">
-        SUDAH CHECK IN
+      <div class="result-meta">
+        <div class="result-meta-item">
+          <span class="result-meta-icon">⌂</span>
+          <div>
+            <div class="result-label">Unit Rumah</div>
+            <div id="detailUnit" class="result-meta-value">-</div>
+          </div>
+        </div>
+        <div class="result-meta-item">
+          <span class="result-meta-icon">▣</span>
+          <div>
+            <div class="result-label">No. Plat</div>
+            <div id="detailPlate" class="result-meta-value">-</div>
+          </div>
+        </div>
+        <div class="result-meta-item">
+          <span class="result-meta-icon">▢</span>
+          <div>
+            <div class="result-label">Tempoh Sah</div>
+            <div id="detailValidUntil" class="result-meta-value">-</div>
+            <div id="detailValidFrom" class="result-meta-value" style="font-size:10px;font-weight:600;color:#475067;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data tambahan dikekalkan untuk integrasi dan rujukan; tidak mengganggu susun atur utama -->
+      <div class="hidden" aria-hidden="true">
+        <span id="detailVisitorId">-</span>
+        <span id="detailResident">-</span>
+        <span id="detailPhone">-</span>
+        <span id="detailVisitorType">-</span>
+        <span id="detailVehicle">-</span>
+      </div>
+
+      <div class="result-checkin">
+        <div id="alreadyCheckedIn" class="already-in hidden"><span class="check">✓</span><span id="alreadyCheckedInText">IN</span></div>
+        <div id="checkInArea" class="hidden">
+          <div id="visitorLicenseArea" class="hidden">
+            <label for="visitorLicensePhoto" style="display:block;margin:8px 0 6px;font-size:11px;">Gambar depan lesen memandu (wajib untuk CHECK IN pertama)</label>
+            <input id="visitorLicensePhoto" type="file" accept="image/*" style="width:100%;margin-bottom:8px;">
+          </div>
+          <button id="checkInBtn" type="button" class="btn-checkin" onclick="checkInVisitor()">✓ &nbsp; CHECK IN</button>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" class="btn-record" onclick="showGlobalMessage('Rekod imbasan telah direkodkan secara automatik.', 'success')">☷ &nbsp; Lihat Rekod</button>
+        <button type="button" class="btn-new" onclick="startNewScan()">▣ &nbsp; Imbas Baharu</button>
       </div>
     </div>
 
@@ -835,6 +749,18 @@
       }
     }
 
+    function startNewScan() {
+      resetVisitorInformation();
+      document.getElementById('globalMessage').classList.add('hidden');
+      setScannerMessage('Halakan kamera ke Kod QR.');
+      if (scanning) {
+        stopScanner().then(function() { startScanner(); });
+      } else {
+        startScanner();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     /* =========================================================
        DISPLAY VISITOR
     ========================================================= */
@@ -858,30 +784,38 @@
       const status = document.getElementById('visitorStatus');
       const statusMessage = document.getElementById('visitorStatusMessage');
 
-      status.className = 'status';
+      status.className = 'result-status';
+      const statusIcon = status.querySelector('.status-icon');
+      const statusTitle = status.querySelector('.status-title');
+      const statusSubtitle = status.querySelector('.status-subtitle');
+      const resultType = document.getElementById('resultVisitorType');
+      resultType.textContent = visitor.actualVisitorType || visitor.visitorType || 'Pelawat';
       statusMessage.className = 'message hidden';
       statusMessage.textContent = '';
 
       if (visitor.status === 'REJECTED') {
         status.classList.add('status-rejected');
-        status.textContent = 'REJECTED';
+        statusIcon.textContent = '!';
+        statusTitle.textContent = 'REJECTED';
+        statusSubtitle.textContent = 'Akses Tidak Dibenarkan';
         statusMessage.textContent =
           'Pelawat ini tidak dibenarkan masuk oleh tuan rumah. Sila hubungi tuan rumah untuk maklumat lanjut.';
         statusMessage.classList.add('error');
         statusMessage.classList.remove('hidden');
       } else if (visitor.status === 'EXPIRED') {
         status.classList.add('status-expired');
-        status.textContent = 'EXPIRED';
+        statusIcon.textContent = '!';
+        statusTitle.textContent = 'EXPIRED';
+        statusSubtitle.textContent = 'Kod QR Tamat Tempoh';
         statusMessage.textContent =
           'QR Code ini telah tamat tempoh. Sila minta tuan rumah membuat pendaftaran pelawat baharu.';
         statusMessage.classList.add('error');
         statusMessage.classList.remove('hidden');
       } else {
         status.classList.add('status-valid');
-        status.textContent = 'VALID';
-        statusMessage.textContent = 'Pelawat dibenarkan masuk.';
-        statusMessage.classList.add('success');
-        statusMessage.classList.remove('hidden');
+        statusIcon.textContent = '✓';
+        statusTitle.textContent = 'VALID';
+        statusSubtitle.textContent = 'Akses Dibenarkan';
       }
 
       const checkInArea = document.getElementById('checkInArea');
