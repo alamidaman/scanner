@@ -60,7 +60,7 @@
     .result-purpose{font-size:13px;font-weight:750;color:#171b2e;line-height:1.25}
     .result-owner-row,.result-vehicle-row{display:grid;gap:9px;margin:9px 10px 0}
     .result-owner-row{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .result-vehicle-row{grid-template-columns:.85fr 1.35fr 1fr}
+    .result-vehicle-row{grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);width:calc(100% - 20px)}
     .result-info-card,.result-validity-card{min-width:0;display:flex;align-items:flex-start;gap:8px;padding:11px 9px;border:1px solid var(--line);border-radius:12px;background:#fff}
     .result-info-card .result-meta-icon,.result-validity-card .result-meta-icon{color:#6541c8;flex:0 0 21px}
     .result-info-copy{min-width:0;flex:1}
@@ -99,7 +99,7 @@
     <div class="card header">
       <img src="logo.png" alt="Alam Idaman" class="logo">
       <div>
-        <div class="header-title">Alam Idaman</div>
+        <div class="header-title">Alam Idaman 02</div>
         <div class="subtitle">VMS Scanner · Taman Tasik Puchong</div>
       </div>
     </div>
