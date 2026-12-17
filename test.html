@@ -49,7 +49,7 @@
     .result-status .visitor-type{margin-left:auto;padding:6px 11px;border:1px solid #b9e8c2;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap}
     .result-status.status-expired,.result-status.status-rejected{background:var(--red-light);color:#b42318}
     .result-status.status-expired .status-icon,.result-status.status-rejected .status-icon{background:#c62828}
-    .result-person{display:grid;grid-template-columns:82px minmax(0,1fr);gap:10px;align-items:center;margin:6px 8px 0;padding:8px;border:1px solid var(--line);border-radius:13px 13px 0 0;background:#fff}
+    .result-person{display:grid;grid-template-columns:82px minmax(0,1fr);gap:10px;align-items:center;margin:6px 8px 0;padding:8px;border:1px solid var(--line);border-radius:13px;background:#fff}
     .result-person-icon svg{width:42px;height:42px;display:block}
     .result-meta-icon svg{width:21px;height:21px;display:block}
     .result-actions button svg{width:17px;height:17px;vertical-align:middle;display:inline-block}
@@ -99,7 +99,7 @@
     <div class="card header">
       <img src="logo.png" alt="Alam Idaman" class="logo">
       <div>
-        <div class="header-title">Alam Idaman 02</div>
+        <div class="header-title">Alam Idaman</div>
         <div class="subtitle">VMS Scanner · Taman Tasik Puchong</div>
       </div>
     </div>
@@ -274,12 +274,16 @@
       </div>
     </div>
 
-    <!-- CARI KENDERAAN: paparan UI, API carian belum wujud dalam kod asal -->
+    <!-- CARI KENDERAAN -->
     <div id="vehicleSearchCard" class="card hidden">
       <div class="section-title">Cari Kenderaan</div>
       <label for="vehicleSearchInput" style="display:block;margin-bottom:8px;color:#667085;font-size:13px;">Nombor plat kenderaan</label>
-      <input id="vehicleSearchInput" type="text" placeholder="Contoh: ABC1234" autocomplete="off" oninput="this.value=this.value.toUpperCase();">
-      <div class="message">Masukkan nombor plat untuk membuat carian. Sambungan fungsi carian akan dibuat apabila API carian kenderaan tersedia.</div>
+      <div style="display:flex;gap:8px;align-items:stretch;">
+        <input id="vehicleSearchInput" type="text" placeholder="Contoh: ABC1234" autocomplete="off" oninput="this.value=this.value.toUpperCase();" onkeydown="if(event.key==='Enter'){searchVehicle();}">
+        <button id="vehicleSearchBtn" type="button" onclick="searchVehicle()" style="width:auto;min-width:105px;margin:0;">CARI</button>
+      </div>
+      <div id="vehicleSearchMessage" class="message" style="margin-top:10px;">Masukkan nombor plat kenderaan untuk membuat carian.</div>
+      <div id="vehicleSearchResults" style="margin-top:12px;"></div>
     </div>
 
     <div class="small-note">Alam Idaman Visitor Management System</div>
@@ -1234,6 +1238,103 @@
       };
 
       document.body.appendChild(script);
+    }
+
+    /* =========================================================
+       CARI KENDERAAN
+    ========================================================= */
+
+    function showVehicleSearchMessage(message, type) {
+      const el = document.getElementById('vehicleSearchMessage');
+      el.textContent = message || '';
+      el.className = 'message' + (type ? ' ' + type : '');
+      el.classList.toggle('hidden', !message);
+    }
+
+    function escapeVehicleHtml(value) {
+      return String(value == null || value === '' ? '-' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function renderVehicleSearchResults(records) {
+      const container = document.getElementById('vehicleSearchResults');
+      if (!Array.isArray(records) || !records.length) {
+        container.innerHTML = '';
+        showVehicleSearchMessage('Tiada rekod kenderaan dijumpai.', 'warning');
+        return;
+      }
+
+      container.innerHTML = records.map(function(record, index) {
+        const rows = [
+          ['Kategori', record.category || record.source || record.recordType],
+          ['No. Plate', record.plate],
+          ['Unit Rumah', record.unit],
+          ['Nama Penduduk', record.ownerName],
+          ['No. Telefon', record.ownerPhone],
+          ['Nama Pelawat', record.visitorName],
+          ['Jenis Kenderaan', record.vehicleType],
+          ['Tarikh Lawatan', record.visitDate],
+          ['Tarikh Daftar', record.registerDate],
+          ['Last Scan', record.lastScan],
+          ['Guard', record.guard],
+          ['Delivery Company', record.deliveryCompany],
+          ['Status Sekatan', record.blockStatus]
+        ].filter(function(item) { return item[1] !== undefined && item[1] !== null && item[1] !== ''; });
+
+        return '<div class="card" style="margin:10px 0;padding:12px;border:1px solid #e5e7eb;box-shadow:none;">' +
+          '<div style="font-weight:700;font-size:15px;margin-bottom:8px;">' + escapeVehicleHtml(record.plate || 'Rekod ' + (index + 1)) + '</div>' +
+          rows.map(function(item) {
+            return '<div style="display:flex;gap:10px;padding:5px 0;border-top:1px solid #f0f1f4;font-size:13px;">' +
+              '<div style="flex:0 0 38%;color:#667085;">' + escapeVehicleHtml(item[0]) + '</div>' +
+              '<div style="flex:1;font-weight:600;overflow-wrap:anywhere;">' + escapeVehicleHtml(item[1]) + '</div>' +
+            '</div>';
+          }).join('') +
+          (record.licenseUrl ? '<div style="margin-top:9px;"><a href="' + escapeVehicleHtml(record.licenseUrl) + '" target="_blank" rel="noopener">Lihat Lesen</a></div>' : '') +
+        '</div>';
+      }).join('');
+      showVehicleSearchMessage(records.length + ' rekod dijumpai.', 'success');
+    }
+
+    function searchVehicle() {
+      const input = document.getElementById('vehicleSearchInput');
+      const button = document.getElementById('vehicleSearchBtn');
+      const plate = input.value.trim().toUpperCase();
+      const results = document.getElementById('vehicleSearchResults');
+
+      if (!plate) {
+        showVehicleSearchMessage('Sila masukkan nombor plat kenderaan.', 'error');
+        input.focus();
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = 'MENCARI...';
+      results.innerHTML = '';
+      showVehicleSearchMessage('Sedang mencari rekod kenderaan...', '');
+
+      const callbackName = 'vehicleSearchCallback_' + Date.now();
+      window[callbackName] = function(response) {
+        try {
+          if (!response || response.success !== true) {
+            showVehicleSearchMessage(response && response.message ? response.message : 'Carian gagal. Sila cuba semula.', 'error');
+            results.innerHTML = '';
+            return;
+          }
+          renderVehicleSearchResults(response.records || []);
+        } finally {
+          button.disabled = false;
+          button.textContent = 'CARI';
+          delete window[callbackName];
+          const script = document.getElementById(callbackName);
+          if (script && script.parentNode) script.parentNode.removeChild(script);
+        }
+      };
+
+      loadApi('search_vehicle', {plate: plate}, callbackName);
     }
 
     /* =========================================================
