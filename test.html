@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#171a35">
+  <title>Alam Idaman | VMS Scanner</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+  <style>
+    :root {
+      --navy: #171a35;
+      --navy-soft: #25294a;
+      --purple: #6844c7;
+      --purple-light: #f0ebff;
+      --green: #16853a;
+      --green-light: #e5f8e9;
+      --red: #c62828;
+      --red-light: #ffebee;
+      --text: #171a2f;
+      --muted: #70758a;
+      --line: #e7e9f1;
+      --surface: #ffffff;
+      --page: #f3f4f9;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0 0 28px;
+      background: var(--page);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .app-shell { width: 100%; max-width: 560px; margin: 0 auto; min-height: 100vh; }
+
+    .top-header {
+      color: #fff;
+      background: linear-gradient(135deg, var(--navy), var(--navy-soft));
+      padding: 24px 20px 25px;
+      border-radius: 0 0 25px 25px;
+      box-shadow: 0 8px 24px rgba(23, 26, 53, .16);
+    }
+
+    .brand-row { display: flex; align-items: center; gap: 13px; }
+    .brand-logo {
+      width: 54px; height: 54px; object-fit: contain;
+      background: rgba(255,255,255,.10); border-radius: 15px; padding: 5px;
+    }
+    .brand-copy { min-width: 0; }
+    .brand-name { font-size: 20px; line-height: 1.15; font-weight: 800; letter-spacing: -.35px; }
+    .brand-location { margin-top: 4px; color: #d8d9e8; font-size: 12px; }
+    .brand-divider { height: 42px; width: 1px; background: rgba(255,255,255,.25); margin: 0 2px; }
+    .app-name { font-size: 16px; font-weight: 750; }
+    .app-subtitle { color: #d8d9e8; font-size: 11px; margin-top: 4px; }
+
+    .main-content { padding: 17px 14px 0; }
+    .menu-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-bottom: 17px; }
+    .menu-button {
+      min-height: 88px; padding: 12px 5px 10px; border: 1px solid transparent;
+      border-radius: 17px; background: #fff; color: var(--navy);
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      gap: 8px; box-shadow: 0 3px 12px rgba(31, 36, 70, .06);
+      font-size: 12px; font-weight: 750; line-height: 1.2;
+      transition: background .15s ease, color .15s ease, transform .15s ease;
+    }
+    .menu-button:active { transform: scale(.98); }
+    .menu-button .menu-icon { width: 27px; height: 27px; display: block; }
+    .menu-button.active { color: #fff; background: linear-gradient(145deg, #754fe0, #5935b7); box-shadow: 0 7px 16px rgba(104,68,199,.25); }
+
+    .panel {
+      background: var(--surface); border: 1px solid rgba(225,227,237,.8);
+      border-radius: 21px; padding: 15px; margin-bottom: 15px;
+      box-shadow: 0 5px 20px rgba(30, 34, 66, .06);
+    }
+    .panel-heading { font-size: 17px; font-weight: 800; margin: 1px 0 13px; letter-spacing: -.25px; }
+    .panel-hint { color: var(--muted); font-size: 12px; line-height: 1.5; margin: -6px 0 13px; }
+
+    #reader {
+      width: 100%; min-height: 250px; overflow: hidden; border-radius: 16px;
+      background: #10121d; border: 4px solid #f0eff6;
+    }
+    #reader video { width: 100% !important; height: auto !important; border-radius: 12px; object-fit: cover; }
+    #reader__dashboard_section_csr button {
+      width: auto; min-height: 38px; padding: 8px 12px; margin: 5px;
+      border-radius: 9px; background: var(--purple); color: white;
+    }
+    #reader__dashboard_section_swaplink { color: var(--purple); }
+
+    .message {
+      padding: 12px 13px; margin-top: 12px; border-radius: 12px;
+      text-align: center; background: #f0f1f6; color: #44495e;
+      font-size: 13px; line-height: 1.5;
+    }
+    .success { background: var(--green-light) !important; color: #126b2e !important; }
+    .error { background: var(--red-light) !important; color: #b42318 !important; }
+    .warning { background: #fff4d9 !important; color: #8a5a00 !important; }
+
+    .action-button {
+      width: 100%; min-height: 49px; border: 0; border-radius: 13px;
+      padding: 13px 15px; margin-top: 10px; background: var(--purple);
+      color: #fff; font-size: 14px; font-weight: 800;
+      box-shadow: 0 4px 10px rgba(104,68,199,.16);
+    }
+    .action-button:disabled { background: #a8a9b3; box-shadow: none; cursor: not-allowed; }
+    .button-secondary { background: #eef0f6; color: var(--navy); box-shadow: none; }
+    .button-dark { background: var(--navy-soft); box-shadow: none; }
+    .button-green { background: var(--green); box-shadow: none; }
+    .button-red { background: #d83b3b; box-shadow: none; }
+    .button-teal { background: #2798a8; box-shadow: none; }
+
+    input, select {
+      width: 100%; min-height: 48px; padding: 12px 13px;
+      border: 1px solid #dfe2ec; border-radius: 11px;
+      background: #fff; color: var(--text); font-size: 15px; outline: none;
+    }
+    input:focus, select:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(104,68,199,.10); }
+    input[type="file"] { padding: 9px; font-size: 13px; background: #fafaff; }
+    label { display: block; margin: 13px 0 7px; color: #4d5268; font-size: 12px; font-weight: 700; }
+
+    .status {
+      padding: 19px 12px; margin: 0 0 12px; border-radius: 15px;
+      text-align: center; font-size: 25px; font-weight: 900; letter-spacing: .5px;
+    }
+    .status-valid { background: var(--green-light); color: var(--green); }
+    .status-expired { background: var(--red-light); color: var(--red); }
+
+    .detail-card { border: 1px solid var(--line); border-radius: 14px; padding: 4px 13px; }
+    .detail-row {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 12px; padding: 12px 0; border-bottom: 1px solid #eff0f5;
+      font-size: 13px;
+    }
+    .detail-row:last-child { border-bottom: 0; }
+    .detail-label { color: var(--muted); flex: 0 0 40%; }
+    .detail-value { color: var(--text); font-weight: 750; text-align: right; word-break: break-word; }
+
+    .section-subtitle { font-size: 14px; font-weight: 800; margin: 17px 0 5px; }
+    .hidden { display: none !important; }
+    .small-note { padding: 12px 5px 0; text-align: center; color: #8b8fa0; font-size: 11px; }
+
+    .placeholder-icon {
+      width: 58px; height: 58px; margin: 4px auto 12px; border-radius: 18px;
+      display: grid; place-items: center; color: var(--purple); background: var(--purple-light);
+    }
+    .placeholder-copy { text-align: center; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .placeholder-copy strong { display: block; color: var(--navy); font-size: 16px; margin-bottom: 5px; }
+
+    @media (max-width: 360px) {
+      .top-header { padding: 20px 14px; }
+      .brand-logo { width: 46px; height: 46px; }
+      .brand-name { font-size: 17px; }
+      .app-name { font-size: 14px; }
+      .menu-button { min-height: 82px; font-size: 11px; }
+      .main-content { padding-left: 10px; padding-right: 10px; }
+      .panel { padding: 12px; }
+      .detail-label { flex-basis: 36%; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="brand-row">
+        <img src="logo.png" alt="Alam Idaman" class="brand-logo">
+        <div class="brand-copy">
+          <div class="brand-name">Alam Idaman</div>
+          <div class="brand-location">Taman Tasik Puchong</div>
+        </div>
+        <div class="brand-divider"></div>
+        <div class="brand-copy">
+          <div class="app-name">VMS Scanner</div>
+          <div class="app-subtitle">PPAI Alam Idaman</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <nav class="menu-grid" aria-label="Menu utama">
+        <button type="button" class="menu-button active" id="tabScan" onclick="showScannerTab('scan')">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v2m-3 2h3v3m-6-3v3"/>
+          </svg>
+          <span>Imbas QR</span>
+        </button>
+        <button type="button" class="menu-button" id="tabLicense" onclick="showScannerTab('license')">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="4" width="19" height="16" rx="2.5"/><circle cx="8" cy="10" r="2.2"/><path d="M4.8 16c.8-2.3 5.6-2.3 6.4 0M14 9h4.5M14 13h4.5"/>
+          </svg>
+          <span>Record License</span>
+        </button>
+        <button type="button" class="menu-button" id="tabVehicle" onclick="showScannerTab('vehicle')">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m5 11 1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11"/><path d="M3 11h18v7H3z"/><path d="M6 18v2m12-2v2M6 14h2m8 0h2"/>
+          </svg>
+          <span>Cari Kenderaan</span>
+        </button>
+      </nav>
+
+      <!-- TAB 1: IMBAS QR -->
+      <section id="scanPanel">
+        <div class="panel">
+          <div class="panel-heading">Imbas Kod QR</div>
+          <div class="panel-hint">Halakan kamera ke QR Visitor Pass atau Open House.</div>
+          <div id="reader"></div>
+          <div id="scannerMessage" class="message">Tekan MULA IMBAS untuk mengaktifkan kamera.</div>
+          <button id="startBtn" type="button" class="action-button" onclick="startScanner()">MULA IMBAS</button>
+          <button id="stopBtn" type="button" class="action-button button-dark" onclick="stopScanner()" disabled>HENTI KAMERA</button>
+        </div>
+
+        <input id="visitorIdInput" type="hidden">
+        <div id="noQrLicenseArea" class="hidden"></div>
+
+        <!-- OPEN HOUSE RESULT -->
+        <div id="openHouseResult" class="panel hidden">
+          <div class="panel-heading">Maklumat Open House</div>
+          <div class="detail-card">
+            <div class="detail-row"><div class="detail-label">Open House ID</div><div id="ohDetailId" class="detail-value">-</div></div>
+            <div class="detail-row"><div class="detail-label">Nama Tuan Rumah</div><div id="ohDetailOwner" class="detail-value">-</div></div>
+            <div class="detail-row"><div class="detail-label">Unit Rumah</div><div id="ohDetailUnit" class="detail-value">-</div></div>
+            <div class="detail-row"><div class="detail-label">No. Telefon</div><div id="ohDetailPhone" class="detail-value">-</div></div>
+            <div class="detail-row"><div class="detail-label">Tarikh Open House</div><div id="ohDetailDate" class="detail-value">-</div></div>
+          </div>
+          <div class="section-subtitle">Maklumat Kenderaan</div>
+          <label for="ohPlateInput">Nombor Plat Kenderaan</label>
+          <input id="ohPlateInput" type="text" placeholder="Contoh: ABC1234" autocomplete="off" style="text-transform:uppercase">
+          <div id="ohLicenseArea" class="hidden">
+            <label for="ohLicensePhoto">Gambar depan lesen memandu</label>
+            <input id="ohLicensePhoto" type="file" accept="image/*">
+          </div>
+          <button id="ohRecordBtn" type="button" class="action-button button-green" onclick="recordOpenHouseScan()">REKOD PELAWAT</button>
+        </div>
+
+        <!-- VISITOR RESULT -->
+        <div id="visitorResult" class="panel hidden">
+          <div class="panel-heading">Maklumat Pelawat</div>
+          <div id="visitorStatus" class="status">-</div>
+          <div id="visitorStatusMessage" class="message hidden"></div>
+          <div class="detail-card">
+            <div class="detail-row"><div class="detail-label">Visitor ID</div><div id="detailVisitorId" class="detail-value">-</div></div>
+            <div class="detail-row"><div class="detail-label">Unit Rumah</div><div id="detailUnit" class="detail-value">-</div></div>
+            <div class="detail-row"><div class="detail-label">Nama Penduduk</div><div id="detailResident" class="detail-value">-</div></div>
+            <div class="detail-row"><div class="detail-label">No. Telefon</div><div id="detailPhone" class="detail-value">-</div></div>
+            <div class="detail-row"><div class="detail-label">Jenis Pelawat</div><div id="detailVisitorType" class="detail-value">-</div></div>
+            <div class="detail-row"><div class="detail-label">Nama Pelawat</div><div id="detailVisitorName" class="detail-value">-</div></div>
+            <div class="detail-row"><div class="detail-label">No. Plat</div><div id="detailPlate" class="detail-value">-</div></div>
+            <div class="detail-row"><div class="detail-label">Jenis Kenderaan</div><div id="detailVehicle" class="detail-value">-</div></div>
+            <div class="detail-row"><div class="detail-label">Tujuan Lawatan</div><div id="detailPurpose" class="detail-value">-</div></div>
+            <div class="detail-row"><div class="detail-label">Valid From</div><div id="detailValidFrom" class="detail-value">-</div></div>
+            <div class="detail-row"><div class="detail-label">Valid Until</div><div id="detailValidUntil" class="detail-value">-</div></div>
+          </div>
+          <div id="checkInArea" class="hidden">
+            <div id="visitorLicenseArea" class="hidden">
+              <label for="visitorLicensePhoto">Gambar depan lesen memandu (wajib untuk CHECK IN pertama)</label>
+              <input id="visitorLicensePhoto" type="file" accept="image/*">
+            </div>
+            <button id="checkInBtn" type="button" class="action-button button-green" onclick="checkInVisitor()">CHECK IN</button>
+          </div>
+          <div id="alreadyCheckedIn" class="message warning hidden">SUDAH CHECK IN</div>
+        </div>
+
+        <div id="globalMessage" class="message hidden"></div>
+      </section>
+
+      <!-- TAB 2: RECORD LICENSE -->
+      <section id="licensePanel" class="hidden">
+        <div id="deliveryCard" class="panel">
+          <div class="panel-heading">Record License</div>
+          <div class="panel-hint">Rekod maklumat syarikat penghantaran, nombor plat dan gambar lesen memandu.</div>
+          <button id="openDeliveryFormBtn" type="button" class="action-button button-teal" onclick="toggleDeliveryForm(true)">+ REKOD LESEN</button>
+
+          <div id="deliveryForm" style="margin-top:16px;">
+            <div class="section-subtitle">Maklumat Delivery</div>
+            <label for="deliveryCompany">Delivery Company</label>
+            <select id="deliveryCompany">
+              <option value="">Memuatkan senarai syarikat...</option>
+            </select>
+
+            <label for="deliveryPlate">No. Plate</label>
+            <input id="deliveryPlate" type="text" placeholder="Contoh: ABC1234" autocomplete="off" oninput="this.value = this.value.toUpperCase();" style="text-transform:uppercase">
+
+            <div id="deliveryLicenseArea" class="hidden">
+              <label for="deliveryLicensePhoto">Gambar depan lesen memandu</label>
+              <input id="deliveryLicensePhoto" type="file" accept="image/*">
+            </div>
+
+            <div id="deliveryFormMessage" class="message hidden"></div>
+            <button id="saveDeliveryBtn" type="button" class="action-button button-green" onclick="saveDeliveryRecord()">SIMPAN REKOD</button>
+            <button type="button" class="action-button button-secondary" onclick="toggleDeliveryForm(false)">TUTUP BORANG</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: CARI KENDERAAN -->
+      <section id="vehiclePanel" class="hidden">
+        <div class="panel">
+          <div class="panel-heading">Cari Kenderaan</div>
+          <div class="panel-hint">Carian nombor plat kenderaan berdaftar.</div>
+          <label for="vehicleSearchInput">Nombor Plat Kenderaan</label>
+          <input id="vehicleSearchInput" type="search" placeholder="Contoh: ABC1234" autocomplete="off" style="text-transform:uppercase">
+          <div class="message warning">Paparan carian disediakan. Fungsi carian memerlukan sambungan kepada API kenderaan berdaftar yang belum terdapat dalam kod asal.</div>
+        </div>
+      </section>
+
+      <div class="small-note">Alam Idaman Visitor Management System · PPAI</div>
+    </main>
+  </div>
+
+  <script>
+/* =========================================================
+       API CONFIG
+    ========================================================= */
+
+    const API_URL =
+      'https://script.google.com/macros/s/AKfycby9wbRoLvhfbOOS386zFsYE36vLdoyrGQ3eUq2V4hlZh0t2zKDUxkQK5bJQK319gzWScQ/exec';
+
+    const GUARD_NAME   = 'AI GUARD';    
+    let scanner        = null;
+    let scanning       = false;
+    let scanLocked     = false;
+    let currentVisitor = null;
+    let scannerLicenseRequired = true;
+
+    /* =========================================================
+       SCANNER SETTINGS
+    ========================================================= */
+
+    function loadScannerSettings() {
+      const callbackName = 'scannerSettingsCallback_' + Date.now();
+
+      window[callbackName] = function(response) {
+        try {
+          if (!response || response.success !== true) {
+            console.warn('Gagal mendapatkan tetapan Scanner License.');
+            return;
+          }
+
+          scannerLicenseRequired = response.licenseRequired === true;
+
+          const visitorLicenseArea = document.getElementById('visitorLicenseArea');
+          const ohLicenseArea = document.getElementById('ohLicenseArea');
+          const noQrLicenseArea = document.getElementById('noQrLicenseArea');
+
+          if (visitorLicenseArea) visitorLicenseArea.classList.toggle('hidden', !scannerLicenseRequired);
+          if (ohLicenseArea) ohLicenseArea.classList.toggle('hidden', !scannerLicenseRequired);
+          if (noQrLicenseArea) noQrLicenseArea.classList.toggle('hidden', !scannerLicenseRequired);
+
+          console.log('Scanner License Required:', scannerLicenseRequired);
+        } finally {
+          delete window[callbackName];
+          const script = document.getElementById(callbackName);
+          if (script) script.remove();
+        }
+      };
+
+      loadApi('license_setting', {}, callbackName);
+    }
+
+    /* =========================================================
+       PAGE LOAD
+    ========================================================= */
+
+    window.addEventListener('load', function() {
+      console.log('Visitor Management System ready.');
+      loadScannerSettings();
+      loadDeliverySettings();
+    });
+
+    /* =========================================================
+       START CAMERA
+    ========================================================= */
+
+    async function startScanner() {
+      if (scanning) return;
+
+      resetVisitorInformation();
+      scanLocked = false;
+      setScannerMessage('Memulakan kamera...');
+      document.getElementById('startBtn').disabled = true;
+
+      try {
+        if (!window.isSecureContext) {
+          throw new Error('HTTPS_REQUIRED');
+        }
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          throw new Error('CAMERA_NOT_SUPPORTED');
+        }
+
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: 'environment' } },
+          audio: false
+        });
+
+        stream.getTracks().forEach(function(track) {
+          track.stop();
+        });
+
+        scanner = new Html5Qrcode('reader');
+
+        const cameras = await Html5Qrcode.getCameras();
+
+        if (!cameras || cameras.length === 0) {
+          throw new Error('NO_CAMERA');
+        }
+
+        let cameraId = cameras[0].id;
+
+        for (let i = 0; i < cameras.length; i++) {
+          const label = (cameras[i].label || '').toLowerCase();
+
+          if (
+            label.includes('back') ||
+            label.includes('rear') ||
+            label.includes('environment')
+          ) {
+            cameraId = cameras[i].id;
+            break;
+          }
+        }
+
+        await scanner.start(
+          cameraId,
+          {
+            fps: 10,
+            qrbox: function(width, height) {
+              const minEdge = Math.min(width, height);
+              const size = Math.min(Math.floor(minEdge * 0.70), 300);
+              return { width: size, height: size };
+            },
+            aspectRatio: 1.0
+          },
+          function(decodedText) {
+            if (scanLocked || !decodedText) return;
+            handleQrResult(decodedText);
+          },
+          function() {}
+        );
+
+        scanning = true;
+        document.getElementById('startBtn').disabled = true;
+        document.getElementById('stopBtn').disabled = false;
+
+        setScannerMessage('Kamera aktif. Halakan kamera ke QR Visitor Pass.');
+      } catch (error) {
+        console.error('Camera error:', error);
+
+        scanning = false;
+        document.getElementById('startBtn').disabled = false;
+        document.getElementById('stopBtn').disabled = true;
+
+        let message = 'Kamera tidak dapat dimulakan.';
+
+        if (error.message === 'HTTPS_REQUIRED') {
+          message = 'Scanner mesti menggunakan HTTPS.';
+        } else if (error.message === 'CAMERA_NOT_SUPPORTED') {
+          message = 'Browser tidak menyokong akses kamera.';
+        } else if (error.message === 'NO_CAMERA') {
+          message = 'Tiada kamera dikesan.';
+        } else if (error.name === 'NotAllowedError') {
+          message = 'Akses kamera ditolak. Sila benarkan Camera untuk Chrome.';
+        } else if (error.name === 'NotReadableError') {
+          message = 'Kamera sedang digunakan oleh aplikasi lain.';
+        }
+
+        setScannerMessage(message);
+      }
+    }
+
+    /* =========================================================
+       STOP CAMERA
+    ========================================================= */
+
+    async function stopScanner() {
+      scanLocked = true;
+
+      if (!scanner || !scanning) {
+        document.getElementById('startBtn').disabled = false;
+        document.getElementById('stopBtn').disabled = true;
+        return;
+      }
+
+      try {
+        await scanner.stop();
+      } catch (error) {
+        console.error(error);
+      }
+
+      try {
+        scanner.clear();
+      } catch (error) {
+        console.error(error);
+      }
+
+      scanner = null;
+      scanning = false;
+
+      document.getElementById('startBtn').disabled = false;
+      document.getElementById('stopBtn').disabled = true;
+
+      setScannerMessage('Scanner dihentikan.');
+    }
+
+    /* =========================================================
+       RESET VISITOR INFORMATION
+    ========================================================= */
+
+    function resetVisitorInformation() {
+      currentVisitor = null;
+      document.getElementById('visitorResult').classList.add('hidden');
+      document.getElementById('visitorStatus').textContent = '-';
+      document.getElementById('alreadyCheckedIn').classList.add('hidden');
+      document.getElementById('checkInArea').classList.add('hidden');
+      document.getElementById('openHouseResult').classList.add('hidden');
+      document.getElementById('visitorIdInput').value = '';
+    }
+
+    /* =========================================================
+       QR RESULT
+    ========================================================= */
+    
+    function handleQrResult(decodedText) {
+      if (scanLocked) return;
+    
+      scanLocked = true;
+    
+      const visitorId = String(decodedText || '').trim().toUpperCase();
+    
+      if (visitorId.startsWith('VIS-')) {
+        stopScanner();
+        document.getElementById('visitorIdInput').value = visitorId;
+        searchVisitor(visitorId);
+        return;
+      }
+    
+      if (visitorId.startsWith('OH-')) {
+        stopScanner();
+        document.getElementById('visitorIdInput').value = visitorId;
+        searchOpenHouse(visitorId);
+        return;
+      }
+    
+      scanLocked = false;
+      setScannerMessage(
+        'QR tidak sah. Sila gunakan QR Visitor Pass atau Open House Alam Idaman.'
+      );
+    }
+
+    /* =========================================================
+       SEARCH VISITOR
+    ========================================================= */
+    
+    function searchById() {
+      const input = document.getElementById('visitorIdInput');
+      const id = input.value.trim().toUpperCase();
+    
+      if (id.startsWith('VIS-')) {
+        searchVisitor(id);
+      } else if (id.startsWith('OH-')) {
+        searchOpenHouse(id);
+      } else {
+        showGlobalMessage(
+          'ID tidak sah. Masukkan ID VIS- atau OH-.',
+          'error'
+        );
+      }
+    }
+
+    function searchVisitor(visitorId = '') {
+      const input = document.getElementById('visitorIdInput');
+
+      if (!visitorId) visitorId = input.value.trim();
+
+      if (!visitorId) {
+        showGlobalMessage('Sila masukkan Visitor ID.', 'error');
+        return;
+      }
+
+      visitorId = visitorId.toUpperCase();
+
+      resetVisitorInformation();
+      input.value = visitorId;
+
+      showGlobalMessage('MENCARI VISITOR...', '');
+
+      const callbackName = 'visitorCallback_' + Date.now();
+
+      window[callbackName] = function(response) {
+        try {
+          if (!response || !response.success) {
+            currentVisitor = null;
+            document.getElementById('visitorResult').classList.add('hidden');
+
+            showGlobalMessage(
+              response && response.message
+                ? response.message
+                : 'Visitor tidak dijumpai.',
+              'error'
+            );
+
+            return;
+          }
+
+          currentVisitor = response.visitor;
+          displayVisitor(response.visitor);
+          recordScan();
+
+          if (response.visitor.status === 'REJECTED') {
+            showGlobalMessage(
+              'Pelawat ini tidak dibenarkan masuk oleh tuan rumah. Sila hubungi tuan rumah untuk maklumat lanjut.',
+              'error'
+            );
+          } else if (response.visitor.status === 'EXPIRED') {
+            showGlobalMessage(
+              'QR Code ini telah tamat tempoh. Sila minta tuan rumah membuat pendaftaran pelawat baharu.',
+              'warning'
+            );
+          } else {
+            showGlobalMessage('Visitor berjaya dijumpai.', 'success');
+          }
+        } finally {
+          delete window[callbackName];
+
+          const script = document.getElementById(callbackName);
+          if (script) script.remove();
+        }
+      };
+
+      loadApi('visitor', {
+        visitorId: visitorId
+      }, callbackName);
+    }
+    
+    function searchOpenHouse(openHouseId = '') {
+      const input = document.getElementById('visitorIdInput');
+    
+      if (!openHouseId) {
+        openHouseId = input.value.trim();
+      }
+    
+      if (!openHouseId) {
+        showGlobalMessage('Sila masukkan Open House ID.', 'error');
+        scanLocked = false;
+        return;
+      }
+    
+      openHouseId = openHouseId.toUpperCase();
+    
+      resetVisitorInformation();
+    
+      document.getElementById('openHouseResult').classList.add('hidden');
+      input.value = openHouseId;
+    
+      showGlobalMessage('MENCARI OPEN HOUSE...', '');
+    
+      const callbackName = 'openHouseCallback_' + Date.now();
+    
+      window[callbackName] = function(response) {
+        try {
+          if (!response || !response.success || !response.openHouse) {
+            document.getElementById('openHouseResult').classList.add('hidden');
+            showGlobalMessage(
+              response && response.message
+                ? response.message
+                : 'Open House ID tidak dijumpai.',
+              'error'
+            );
+            return;
+          }
+    
+          const oh = response.openHouse;
+    
+          document.getElementById('ohDetailId').textContent =
+            oh.openHouseId || '-';
+    
+          document.getElementById('ohDetailOwner').textContent =
+            oh.ownerName || '-';
+    
+          document.getElementById('ohDetailUnit').textContent =
+            oh.unit || '-';
+
+          document.getElementById('ohDetailPhone').textContent =
+            oh.phone || '-';
+    
+          document.getElementById('ohDetailDate').textContent =
+            oh.eventDate || '-';
+    
+          document.getElementById('ohPlateInput').value = '';
+    
+          document.getElementById('openHouseResult').classList.remove('hidden');
+    
+          showGlobalMessage(
+            'Open House sah. Sila masukkan nombor plat kenderaan.',
+            'success'
+          );
+        } finally {
+          delete window[callbackName];
+    
+          const script = document.getElementById(callbackName);
+          if (script) script.remove();
+    
+          scanLocked = false;
+        }
+      };
+    
+      loadApi('openhouse', {
+        openHouseId: openHouseId
+      }, callbackName);
+    }
+    
+    async function recordOpenHouseScan() {
+      const openHouseId = document.getElementById('ohDetailId').textContent.trim();
+      const plateInput = document.getElementById('ohPlateInput');
+      const plateNumber = plateInput.value.trim().toUpperCase();
+      const photoInput = document.getElementById('ohLicensePhoto');
+      const button = document.getElementById('ohRecordBtn');
+
+      if (!openHouseId || openHouseId === '-') return showGlobalMessage('Sila scan QR Open House terlebih dahulu.', 'error');
+      if (!plateNumber) {
+        showGlobalMessage('Sila masukkan nombor plat kenderaan.', 'error');
+        plateInput.focus();
+        return;
+      }
+
+      if (scannerLicenseRequired && (!photoInput.files || !photoInput.files[0])) {
+        showGlobalMessage('Sila ambil gambar depan lesen memandu bagi kenderaan ini.', 'error');
+        photoInput.focus();
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = scannerLicenseRequired ? 'MENYIMPAN GAMBAR...' : 'MEREKODKAN PELAWAT...';
+      showGlobalMessage(scannerLicenseRequired ? 'Sedang menyimpan gambar lesen dan merekodkan nombor plat...' : 'Sedang merekodkan nombor plat Open House...', '');
+
+      try {
+        const payload = {
+          action: 'openhouse',
+          openHouseId: openHouseId,
+          guardName: GUARD_NAME,
+          plateNumber: plateNumber
+        };
+
+        if (scannerLicenseRequired) {
+          payload.imageData = await compressLicenseImage(photoInput.files[0]);
+        }
+
+        const response = await submitLicenseUpload(payload);
+        if (!response.success) throw new Error(response.message || 'Gagal merekodkan pelawat.');
+
+        showGlobalMessage('✓ ' + response.message + ' Plat: ' + plateNumber, 'success');
+        plateInput.value = '';
+        photoInput.value = '';
+      } catch (err) {
+        showGlobalMessage(err.message || 'Gagal merekodkan pelawat. Plat tidak direkodkan.', 'error');
+      } finally {
+        button.disabled = false;
+        button.textContent = 'REKOD PELAWAT';
+      }
+    }
+
+    /* =========================================================
+       DISPLAY VISITOR
+    ========================================================= */
+
+    function displayVisitor(visitor) {
+      document.getElementById('visitorResult').classList.remove('hidden');
+
+      document.getElementById('detailVisitorId').textContent = visitor.visitorId || '-';
+      document.getElementById('detailUnit').textContent = visitor.unit || '-';
+      document.getElementById('detailResident').textContent = visitor.residentName || '-';
+      document.getElementById('detailPhone').textContent = visitor.phone || '-';
+      document.getElementById('detailVisitorType').textContent =
+        visitor.actualVisitorType || visitor.visitorType || '-';
+      document.getElementById('detailVisitorName').textContent = visitor.visitorName || '-';
+      document.getElementById('detailPlate').textContent = visitor.plate || '-';
+      document.getElementById('detailVehicle').textContent = visitor.vehicleType || '-';
+      document.getElementById('detailPurpose').textContent = visitor.purpose || '-';
+      document.getElementById('detailValidFrom').textContent = visitor.validFrom || '-';
+      document.getElementById('detailValidUntil').textContent = visitor.validUntil || '-';
+
+      const status = document.getElementById('visitorStatus');
+      const statusMessage = document.getElementById('visitorStatusMessage');
+
+      status.className = 'status';
+      statusMessage.className = 'message hidden';
+      statusMessage.textContent = '';
+
+      if (visitor.status === 'REJECTED') {
+        status.classList.add('status-expired');
+        status.textContent = 'REJECTED';
+        statusMessage.textContent =
+          'Pelawat ini tidak dibenarkan masuk oleh tuan rumah. Sila hubungi tuan rumah untuk maklumat lanjut.';
+        statusMessage.classList.add('error');
+        statusMessage.classList.remove('hidden');
+      } else if (visitor.status === 'EXPIRED') {
+        status.classList.add('status-expired');
+        status.textContent = 'EXPIRED';
+        statusMessage.textContent =
+          'QR Code ini telah tamat tempoh. Sila minta tuan rumah membuat pendaftaran pelawat baharu.';
+        statusMessage.classList.add('error');
+        statusMessage.classList.remove('hidden');
+      } else {
+        status.classList.add('status-valid');
+        status.textContent = 'VALID';
+        statusMessage.textContent = 'Pelawat dibenarkan masuk.';
+        statusMessage.classList.add('success');
+        statusMessage.classList.remove('hidden');
+      }
+
+      const checkInArea = document.getElementById('checkInArea');
+      const alreadyCheckedIn = document.getElementById('alreadyCheckedIn');
+
+      checkInArea.classList.add('hidden');
+      alreadyCheckedIn.classList.add('hidden');
+
+      if (visitor.status === 'REJECTED' || visitor.status === 'EXPIRED') {
+        return;
+      }
+
+      if (visitor.checkedIn) {
+        alreadyCheckedIn.classList.remove('hidden');
+      } else {
+        checkInArea.classList.remove('hidden');
+      }
+    }
+
+    /* =========================================================
+       RECORD SCAN - NO GUARD NAME
+    ========================================================= */
+
+    
+    function recordScan() {
+        if (!currentVisitor) return;
+    
+        const callbackName = 'scanCallback_' + Date.now();
+    
+        window[callbackName] = function(response) {
+            try {
+                console.log('Scan Log response:', response);
+    
+                if (response && response.success) {
+                    console.log('SCAN berjaya direkodkan.');
+                } else {
+                    console.warn(
+                        response && response.message
+                            ? response.message
+                            : 'SCAN tidak direkodkan.'
+                    );
+                }
+            } finally {
+                delete window[callbackName];
+    
+                const script = document.getElementById(callbackName);
+                if (script) script.remove();
+            }
+        };
+    
+        loadApi('scan', {
+            visitorId: currentVisitor.visitorId,
+            guardName: GUARD_NAME
+        }, callbackName);
+    }
+
+
+    /* =========================================================
+       CHECK IN - NO GUARD NAME
+    ========================================================= */
+    
+    async function checkInVisitor() {
+      if (!currentVisitor) {
+        showGlobalMessage('Tiada Visitor dipilih.', 'error');
+        return;
+      }
+
+      const button = document.getElementById('checkInBtn');
+      const photoInput = document.getElementById('visitorLicensePhoto');
+
+      if (scannerLicenseRequired && (!photoInput.files || !photoInput.files[0])) {
+        showGlobalMessage('Sila ambil gambar depan lesen memandu sebelum CHECK IN.', 'error');
+        photoInput.focus();
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = scannerLicenseRequired ? 'MENYIMPAN GAMBAR...' : 'SEDANG CHECK IN...';
+
+      try {
+        const payload = {
+          action: 'visitor_checkin',
+          visitorId: currentVisitor.visitorId,
+          guardName: GUARD_NAME
+        };
+
+        if (scannerLicenseRequired) {
+          payload.imageData = await compressLicenseImage(photoInput.files[0]);
+        }
+
+        const response = await submitLicenseUpload(payload);
+        if (!response.success) throw new Error(response.message || 'CHECK IN gagal.');
+
+        currentVisitor.checkedIn = true;
+        displayVisitor(currentVisitor);
+        photoInput.value = '';
+        showGlobalMessage('✓ ' + response.message, 'success');
+      } catch (err) {
+        showGlobalMessage(err.message || 'CHECK IN gagal. Sila cuba sekali lagi.', 'error');
+      } finally {
+        button.disabled = false;
+        button.textContent = 'CHECK IN';
+      }
+    }
+
+    function compressLicenseImage(file) {
+      return new Promise(function(resolve, reject) {
+        if (!file || !file.type || !file.type.startsWith('image/')) return reject(new Error('Fail gambar tidak sah.'));
+        const reader = new FileReader();
+        reader.onerror = function() { reject(new Error('Gagal membaca gambar. Sila ambil semula.')); };
+        reader.onload = function() {
+          const img = new Image();
+          img.onerror = function() { reject(new Error('Gambar tidak dapat dibuka.')); };
+          img.onload = function() {
+            const maxWidth = 1200;
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            let data = canvas.toDataURL('image/jpeg', 0.68);
+            if (data.length > 600000) data = canvas.toDataURL('image/jpeg', 0.48);
+            if (data.length > 650000) return reject(new Error('Gambar terlalu besar. Sila ambil gambar semula dengan lebih dekat.'));
+            resolve(data);
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function submitLicenseUpload(payload) {
+      return new Promise(function(resolve, reject) {
+        const token = 'lic_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
+        const iframeName = 'licenseUploadFrame_' + token;
+        const iframe = document.createElement('iframe');
+        iframe.name = iframeName; iframe.style.display = 'none';
+        document.body.appendChild(iframe);
+        const form = document.createElement('form');
+        form.method = 'POST'; form.action = API_URL; form.target = iframeName; form.style.display = 'none';
+        const fields = Object.assign({}, payload, {token:token});
+        Object.keys(fields).forEach(function(key) {
+          const input = document.createElement('input'); input.type = 'hidden'; input.name = key; input.value = fields[key]; form.appendChild(input);
+        });
+        document.body.appendChild(form);
+        let finished = false; let pollCount = 0;
+        const cleanup = function() { form.remove(); iframe.remove(); };
+        const poll = function() {
+          if (finished) return;
+          pollCount++;
+          const cb = 'licenseStatus_' + Date.now() + '_' + pollCount;
+          window[cb] = function(response) {
+            delete window[cb];
+            const script = document.getElementById(cb); if (script) script.remove();
+            if (response && !response.pending && (response.success || response.message)) {
+              finished = true; cleanup(); resolve(response); return;
+            }
+            if (pollCount >= 45) { finished = true; cleanup(); reject(new Error('Masa menunggu tamat. Semak rekod sebelum cuba lagi untuk mengelakkan rekod berganda.')); return; }
+            setTimeout(poll, 1000);
+          };
+          loadApi('upload_status', {token:token}, cb);
+        };
+        form.submit();
+        setTimeout(poll, 1200);
+        setTimeout(function() { if (!finished) { finished = true; cleanup(); reject(new Error('Tiada pengesahan daripada server. Semak tab log dan folder Drive sebelum cuba lagi.')); } }, 50000);
+      });
+    }
+
+
+    /* =========================================================
+       REKOD DELIVERY
+       Menggunakan aliran kamera dan upload lesen sedia ada.
+    ========================================================= */
+
+    let registerLicenseRequired = false;
+
+    function toggleDeliveryForm(show) {
+      document.getElementById('deliveryForm').classList.toggle('hidden', !show);
+      if (show) {
+        loadDeliveryCompanies();
+        loadDeliverySettings();
+      }
+    }
+
+    function loadDeliverySettings() {
+      const callbackName = 'registerLicenseSettingsCallback_' + Date.now();
+
+      window[callbackName] = function(response) {
+        try {
+          if (!response || response.success !== true) {
+            console.warn('Gagal mendapatkan tetapan Register License.');
+            return;
+          }
+
+          registerLicenseRequired = response.registerLicenseRequired === true;
+          const licenseArea = document.getElementById('deliveryLicenseArea');
+          if (licenseArea) licenseArea.classList.toggle('hidden', !registerLicenseRequired);
+        } finally {
+          delete window[callbackName];
+          const script = document.getElementById(callbackName);
+          if (script) script.remove();
+        }
+      };
+
+      loadApi('register_license_setting', {}, callbackName);
+    }
+
+    function loadDeliveryCompanies() {
+      const select = document.getElementById('deliveryCompany');
+      select.innerHTML = '<option value="">Memuatkan senarai syarikat...</option>';
+      const callbackName = 'deliveryCompaniesCallback_' + Date.now();
+
+      window[callbackName] = function(response) {
+        try {
+          if (!response || response.success !== true || !Array.isArray(response.companies)) {
+            select.innerHTML = '<option value="">Gagal memuatkan senarai syarikat</option>';
+            showDeliveryFormMessage(
+              response && response.message ? response.message : 'Senarai Delivery Company tidak dapat dimuatkan.',
+              'error'
+            );
+            return;
+          }
+
+          select.innerHTML = '<option value="">-- Pilih Delivery Company --</option>';
+          response.companies.forEach(function(company) {
+            const option = document.createElement('option');
+            option.value = company;
+            option.textContent = company;
+            select.appendChild(option);
+          });
+
+          if (!response.companies.length) {
+            select.innerHTML = '<option value="">Tiada syarikat. Sila isi tab Delivery Company.</option>';
+          }
+        } finally {
+          delete window[callbackName];
+          const script = document.getElementById(callbackName);
+          if (script) script.remove();
+        }
+      };
+
+      loadApi('delivery_companies', {}, callbackName);
+    }
+
+    function showDeliveryFormMessage(message, type) {
+      const el = document.getElementById('deliveryFormMessage');
+      el.textContent = message || '';
+      el.className = 'message ' + (type || '') + (message ? '' : ' hidden');
+    }
+
+    async function saveDeliveryRecord() {
+      const company = document.getElementById('deliveryCompany').value.trim();
+      const plate = document.getElementById('deliveryPlate').value.trim().toUpperCase();
+      const photoInput = document.getElementById('deliveryLicensePhoto');
+      const button = document.getElementById('saveDeliveryBtn');
+
+      if (!company) {
+        showDeliveryFormMessage('Sila pilih Delivery Company.', 'error');
+        document.getElementById('deliveryCompany').focus();
+        return;
+      }
+
+      if (!plate) {
+        showDeliveryFormMessage('Sila masukkan No. Plate.', 'error');
+        document.getElementById('deliveryPlate').focus();
+        return;
+      }
+
+      if (registerLicenseRequired && (!photoInput.files || !photoInput.files[0])) {
+        showDeliveryFormMessage('Sila ambil gambar depan lesen memandu.', 'error');
+        photoInput.focus();
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = 'SEDANG MENYIMPAN...';
+
+      try {
+        const deliveryId = 'DEL-' + Date.now();
+        const payload = {
+          action: 'delivery_record',
+          deliveryId: deliveryId,
+          guardName: GUARD_NAME,
+          companyName: company,
+          plateNumber: plate
+        };
+
+        if (registerLicenseRequired) {
+          payload.imageData = await compressLicenseImage(photoInput.files[0]);
+          payload.mimeType = 'image/jpeg';
+        }
+
+        const response = await submitLicenseUpload(payload);
+        if (!response || response.success !== true) {
+          throw new Error(response && response.message ? response.message : 'Rekod delivery gagal disimpan.');
+        }
+
+        showDeliveryFormMessage(
+          (response.message || 'Rekod delivery berjaya disimpan.') +
+          ' Halaman akan refresh secara automatik dalam 5 saat.',
+          'success'
+        );
+
+        document.getElementById('deliveryCompany').value = '';
+        document.getElementById('deliveryPlate').value = '';
+        if (photoInput) photoInput.value = '';
+
+        // Refresh hanya selepas rekod delivery berjaya disimpan.
+        window.setTimeout(function() {
+          window.location.reload();
+        }, 5000);
+      } catch (error) {
+        showDeliveryFormMessage(error.message || 'Rekod delivery gagal disimpan. Sila cuba semula.', 'error');
+      } finally {
+        button.disabled = false;
+        button.textContent = 'SIMPAN REKOD';
+      }
+    }
+
+    /* =========================================================
+       API JSONP
+    ========================================================= */
+
+    function loadApi(api, params, callbackName) {
+      const query = new URLSearchParams();
+
+      query.set('api', api);
+      query.set('callback', callbackName);
+      query.set('_', Date.now());
+
+      Object.keys(params || {}).forEach(function(key) {
+        query.set(key, params[key]);
+      });
+
+      const script = document.createElement('script');
+
+      script.id = callbackName;
+      script.src = API_URL + '?' + query.toString();
+      script.async = true;
+
+      script.onerror = function() {
+        console.error('API request failed:', api);
+
+        if (window[callbackName]) {
+          delete window[callbackName];
+        }
+
+        if (script.parentNode) {
+          script.parentNode.removeChild(script);
+        }
+      };
+
+      document.body.appendChild(script);
+    }
+
+    /* =========================================================
+       UI
+    ========================================================= */
+
+    function setScannerMessage(message) {
+      document.getElementById('scannerMessage').textContent = message;
+    }
+
+    function showGlobalMessage(message, type) {
+      const element = document.getElementById('globalMessage');
+
+      element.textContent = message;
+      element.className = 'message';
+
+      if (type === 'success') {
+        element.classList.add('success');
+      } else if (type === 'error') {
+        element.classList.add('error');
+      } else if (type === 'warning') {
+        element.classList.add('warning');
+      }
+
+      element.classList.remove('hidden');
+    }
+
+    /* =========================================================
+       VISIBILITY
+    ========================================================= */
+
+    document.addEventListener('visibilitychange', function() {
+      if (document.hidden && scanning) {
+        stopScanner();
+      }
+    });
+
+    /* =========================================================
+       MOBILE NAVIGATION - 3 MENU UTAMA
+    ========================================================= */
+    function showScannerTab(tab) {
+      const panels = {
+        scan: document.getElementById('scanPanel'),
+        license: document.getElementById('licensePanel'),
+        vehicle: document.getElementById('vehiclePanel')
+      };
+
+      const buttons = {
+        scan: document.getElementById('tabScan'),
+        license: document.getElementById('tabLicense'),
+        vehicle: document.getElementById('tabVehicle')
+      };
+
+      Object.keys(panels).forEach(function(key) {
+        panels[key].classList.toggle('hidden', key !== tab);
+        buttons[key].classList.toggle('active', key === tab);
+      });
+
+      if (tab !== 'scan' && scanning) {
+        stopScanner();
+      }
+
+      if (tab === 'license') {
+        loadDeliveryCompanies();
+        loadDeliverySettings();
+      }
+    }
+
+    document.getElementById('vehicleSearchInput').addEventListener('input', function() {
+      this.value = this.value.toUpperCase();
+    });
+  </script>
+</body>
+</html>
