@@ -53,6 +53,106 @@
     .hidden{display:none!important}#deliveryCard{margin-top:14px}.small-note{margin:18px 0 5px;text-align:center;color:#8a90a2;font-size:11px;line-height:1.5}
     .primary-action{background:var(--purple-light);color:var(--purple)}
     @media(max-width:380px){.container{padding-left:10px;padding-right:10px}.header{margin-left:-10px;margin-right:-10px}.card{padding:14px}.detail-label{flex-basis:39%}#visitorResult .detail-row:nth-of-type(5),#visitorResult .detail-row:nth-of-type(10),#visitorResult .detail-row:nth-of-type(13),#visitorResult .detail-row:nth-of-type(14){width:48.5%}}
+
+    /* ===== MOBILE DESIGN: MATCH REFERENCE ===== */
+    body{background:#f4f5fa;color:#10162e}
+    .container{max-width:560px;padding:0 12px 24px}
+    .header{margin:0 -12px 0;padding:24px 18px 22px;border-radius:0 0 22px 22px;background:linear-gradient(115deg,#191a3c,#252044);display:flex;align-items:center;gap:12px;min-height:112px}
+    .logo{width:56px;height:56px;flex:0 0 56px;border-radius:0;background:transparent;padding:0;object-fit:contain}
+    .header-title{font-size:20px;font-weight:800;color:#fff}
+    .subtitle{font-size:13px;color:#fff;margin-top:4px}
+    .header-divider{height:56px;width:1px;background:rgba(255,255,255,.45);margin:0 3px}
+    .header-product{font-size:19px;line-height:1.15;font-weight:800;color:#fff}
+    .header-product small{display:block;font-size:13px;font-weight:500;margin-top:5px}
+    .header-menu{margin-left:auto;color:#fff;font-size:29px;line-height:1}
+    .menu{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 16px}
+    .menu button{min-height:82px;border:0;border-radius:15px;background:#e9eaf1;color:#10162e;font-size:14px;font-weight:800;padding:9px 4px;box-shadow:none}
+    .menu button.active{background:#6137c5;color:#fff;box-shadow:none}
+    .menu-icon{font-size:27px;margin-bottom:5px;line-height:1.1}
+    .card{border-radius:18px;box-shadow:none;border:1px solid #e6e8ef;padding:14px;margin:12px 0}
+    #scanSection{padding:0;border:0;background:transparent;box-shadow:none;margin:0}
+    #scanSection .section-title{display:none}
+    #reader{width:100%;min-height:390px;height:390px;border-radius:20px;background:#171717;position:relative;overflow:hidden}
+    #reader video{width:100%!important;height:100%!important;object-fit:cover;border-radius:20px}
+    #reader img{object-fit:cover}
+    #reader__dashboard{padding:8px!important}
+    #scannerMessage{margin:0;border-radius:0 0 14px 14px;font-size:12px}
+    #scanSection .camera-hint{position:absolute;z-index:4;top:14px;left:8px;right:8px;text-align:center;color:white;font-weight:800;font-size:16px;text-shadow:0 1px 4px #000}
+    #scanSection .camera-frame{pointer-events:none;position:absolute;z-index:4;inset:78px 19% 72px;border:4px solid transparent;border-radius:18px}
+    #scanSection .camera-frame:before{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:4px;background:#20ef39;box-shadow:0 0 12px #20ef39}
+    #scanSection .camera-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 4px 0}
+    #scanSection .camera-controls button{margin:0;min-height:48px}
+    #startBtn{background:#6137c5}#stopBtn{background:#e53935}
+    #visitorResult,#openHouseResult{padding:14px;border-radius:20px;background:#fff;border:1px solid #e6e8ef}
+    #visitorResult>.section-title{font-size:0;margin:0}
+    #visitorStatus{min-height:110px;display:flex;justify-content:flex-start;align-items:center;text-align:left;padding:18px 18px 18px 82px;position:relative;font-size:30px;margin:0 0 12px;border:0;border-radius:17px;background:#e4f9e8;color:#08752e}
+    #visitorStatus:before{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:60px!important;height:60px!important;font-size:38px!important;background:#169b37!important}
+    #visitorStatus.status-valid:after{content:"Akses Dibenarkan";position:absolute;left:82px;top:63px;font-size:15px;font-weight:700;color:#08752e}
+    #visitorStatus.status-expired,#visitorStatus.status-rejected{background:#ffebee;color:#b42318}
+    #visitorStatus.status-expired:after,#visitorStatus.status-rejected:after{content:"Akses Tidak Dibenarkan";position:absolute;left:82px;top:63px;font-size:13px;font-weight:700;color:#b42318}
+    #visitorStatusMessage{margin:0 0 10px}
+    #visitorResult .detail-row{border:0;margin:0;padding:7px 4px;display:flex;align-items:center;gap:8px}
+    #visitorResult .detail-label{flex:0 0 40%;font-size:12px}
+    #visitorResult .detail-value{font-size:14px;text-align:right}
+    #visitorResult .detail-row:nth-of-type(8){background:#f7f8fc;border-radius:14px;padding:13px;margin:0 0 10px}
+    #visitorResult .detail-row:nth-of-type(8) .detail-label{font-size:12px}
+    #visitorResult .detail-row:nth-of-type(8) .detail-value{text-align:left;font-size:17px}
+    #visitorResult .detail-row:nth-of-type(2),#visitorResult .detail-row:nth-of-type(3),#visitorResult .detail-row:nth-of-type(4),#visitorResult .detail-row:nth-of-type(5),#visitorResult .detail-row:nth-of-type(7){display:none}
+    #visitorResult .detail-row:nth-of-type(6),#visitorResult .detail-row:nth-of-type(9){display:flex;background:#f7f8fc;border-radius:12px;padding:10px;margin:5px 0;flex-direction:column;align-items:flex-start;gap:3px}
+    #visitorResult .detail-row:nth-of-type(6) .detail-label,#visitorResult .detail-row:nth-of-type(9) .detail-label{flex:auto}
+    #visitorResult .detail-row:nth-of-type(6) .detail-value,#visitorResult .detail-row:nth-of-type(9) .detail-value{text-align:left;font-size:16px}
+    #visitorResult .detail-row:nth-of-type(10),#visitorResult .detail-row:nth-of-type(11){display:inline-flex;vertical-align:top;width:49%;flex-direction:column;align-items:flex-start;background:#f7f8fc;border-radius:12px;padding:10px;margin:4px 0;gap:4px}
+    #visitorResult .detail-row:nth-of-type(10) .detail-label,#visitorResult .detail-row:nth-of-type(11) .detail-label{flex:auto}
+    #visitorResult .detail-row:nth-of-type(10) .detail-value,#visitorResult .detail-row:nth-of-type(11) .detail-value{text-align:left}
+    #checkInArea{margin-top:10px}
+    #checkInBtn{min-height:58px;border-radius:12px;font-size:20px;background:#16852e}
+    #alreadyCheckedIn{font-weight:900;font-size:18px}
+    #globalMessage{margin:10px 0}
+    #openHouseResult .detail-row{padding:10px 2px}
+    #deliveryCard,#vehicleSearchCard{min-height:300px;padding:20px}
+    .small-note{padding:12px 0}
+    @media(max-width:390px){
+      .header{gap:8px;padding-left:13px;padding-right:13px}
+      .logo{width:46px;height:46px;flex-basis:46px}
+      .header-title,.header-product{font-size:16px}
+      .subtitle,.header-product small{font-size:11px}
+      #reader{height:340px;min-height:340px}
+      #visitorStatus{font-size:25px}
+    }
+
+
+    /* Exact field mapping for the result card */
+    #visitorResult .detail-row:has(#detailVisitorId),
+    #visitorResult .detail-row:has(#detailResident),
+    #visitorResult .detail-row:has(#detailPhone),
+    #visitorResult .detail-row:has(#detailVisitorType),
+    #visitorResult .detail-row:has(#detailVehicle),
+    #visitorResult .detail-row:has(#detailValidFrom){display:none!important}
+    #visitorResult .detail-row:has(#detailVisitorName),
+    #visitorResult .detail-row:has(#detailPurpose){
+      display:flex!important;flex-direction:column;align-items:flex-start;gap:3px;
+      background:#f7f8fc;border-radius:0;padding:5px 10px;margin:0;border:0
+    }
+    #visitorResult .detail-row:has(#detailVisitorName){padding-top:12px;border-radius:14px 14px 0 0}
+    #visitorResult .detail-row:has(#detailPurpose){padding-bottom:12px;border-radius:0 0 14px 14px;margin-bottom:9px}
+    #visitorResult .detail-row:has(#detailVisitorName) .detail-label,
+    #visitorResult .detail-row:has(#detailPurpose) .detail-label{flex:auto}
+    #visitorResult .detail-row:has(#detailVisitorName) .detail-value,
+    #visitorResult .detail-row:has(#detailPurpose) .detail-value{text-align:left;font-size:17px}
+    #visitorResult .detail-row:has(#detailUnit),
+    #visitorResult .detail-row:has(#detailPlate),
+    #visitorResult .detail-row:has(#detailValidUntil){
+      display:inline-flex!important;vertical-align:top;width:32.5%;min-height:88px;
+      flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;
+      background:#f7f8fc;border:0;border-radius:12px;padding:9px 7px;margin:3px 0
+    }
+    #visitorResult .detail-row:has(#detailUnit) .detail-label,
+    #visitorResult .detail-row:has(#detailPlate) .detail-label,
+    #visitorResult .detail-row:has(#detailValidUntil) .detail-label{flex:auto}
+    #visitorResult .detail-row:has(#detailUnit) .detail-value,
+    #visitorResult .detail-row:has(#detailPlate) .detail-value,
+    #visitorResult .detail-row:has(#detailValidUntil) .detail-value{text-align:left;font-size:13px}
+
   </style>
 </head>
 
@@ -64,8 +164,11 @@
       <img src="logo.png" alt="Alam Idaman" class="logo">
       <div>
         <div class="header-title">Alam Idaman</div>
-        <div class="subtitle">VMS Scanner · Taman Tasik Puchong</div>
+        <div class="subtitle">Taman Tasik Puchong</div>
       </div>
+      <div class="header-divider"></div>
+      <div class="header-product">VMS Scanner<small>PPAI Alam Idaman</small></div>
+      <div class="header-menu" aria-hidden="true">☰</div>
     </div>
 
     <!-- 3 MENU UTAMA -->
@@ -77,13 +180,14 @@
 
     <!-- QR SCANNER -->
     <div class="card" id="scanSection">
-      <div class="section-title">Scan Visitor QR</div>
+      <div class="camera-hint">▣ &nbsp; Halakan kamera ke Kod QR</div>
       <div id="reader"></div>
-      <div id="scannerMessage" class="message">
-        Tekan START CAMERA untuk scan QR Visitor Pass.
+      <div class="camera-frame"></div>
+      <div id="scannerMessage" class="message">Tekan IMBAS untuk mengaktifkan kamera QR Visitor Pass.</div>
+      <div class="camera-controls">
+        <button id="startBtn" type="button" onclick="startScanner()">IMBAS QR</button>
+        <button id="stopBtn" type="button" class="btn-stop" onclick="stopScanner()" disabled>HENTI IMBAS</button>
       </div>
-      <button id="startBtn" type="button" onclick="startScanner()">START CAMERA</button>
-      <button id="stopBtn" type="button" class="btn-stop" onclick="stopScanner()" disabled>STOP CAMERA</button>
     </div>
 
     <!-- Hidden reference field used internally by existing QR/Open House logic -->
