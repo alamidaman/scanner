@@ -289,41 +289,73 @@
     <div class="small-note">Alam Idaman Visitor Management System</div>
   </div>
 
-  <script>
+  <script>    
     function navigateMenu(targetId, button) {
       const isScan = targetId === 'scanSection';
       const isLicense = targetId === 'deliveryCard';
       const isVehicle = targetId === 'vehicleSearchCard';
-
-      // Tukar tab dalam ruang yang sama; bukan scroll ke bawah halaman.
+    
+      // Apabila meninggalkan tab Imbas QR, kosongkan hasil carian lama.
+      if (!isScan) {
+        resetVisitorInformation();
+    
+        document.getElementById('globalMessage').classList.add('hidden');
+        document.getElementById('globalMessage').textContent = '';
+    
+        document.getElementById('visitorIdInput').value = '';
+    
+        document.getElementById('ohDetailId').textContent = '-';
+        document.getElementById('ohDetailOwner').textContent = '-';
+        document.getElementById('ohDetailUnit').textContent = '-';
+        document.getElementById('ohDetailPhone').textContent = '-';
+        document.getElementById('ohDetailDate').textContent = '-';
+        document.getElementById('ohPlateInput').value = '';
+    
+        scanLocked = false;
+      }
+    
+      // Paparan tab.
       document.getElementById('scanSection').classList.toggle('hidden', !isScan);
-      document.getElementById('visitorResult').classList.toggle('hidden', !isScan || !currentVisitor);
-      document.getElementById('openHouseResult').classList.toggle('hidden', !isScan || !document.getElementById('ohDetailId').textContent.trim() || document.getElementById('ohDetailId').textContent.trim() === '-');
-      document.getElementById('globalMessage').classList.toggle('hidden', !isScan || !document.getElementById('globalMessage').textContent.trim());
+      document.getElementById('visitorResult').classList.add('hidden');
+      document.getElementById('openHouseResult').classList.add('hidden');
+      document.getElementById('globalMessage').classList.toggle('hidden', !isScan);
+    
       document.getElementById('deliveryCard').classList.toggle('hidden', !isLicense);
       document.getElementById('vehicleSearchCard').classList.toggle('hidden', !isVehicle);
-
+    
+      // Menu aktif.
       document.querySelectorAll('.menu button').forEach(function(item) {
         item.classList.remove('active');
         item.setAttribute('aria-pressed', 'false');
       });
+    
       if (button) {
         button.classList.add('active');
         button.setAttribute('aria-pressed', 'true');
       }
-
+    
+      // Delivery.
       if (isLicense) {
         document.getElementById('deliveryForm').classList.remove('hidden');
         loadDeliveryCompanies();
         loadDeliverySettings();
       }
-      if (isScan && scanning) {
-        // Kamera kekal aktif hanya pada tab Imbas QR.
-      } else if (!isScan && scanning) {
+    
+      // Hentikan kamera apabila meninggalkan tab Imbas QR.
+      if (!isScan && scanning) {
         stopScanner();
       }
+    
+      // Apabila kembali ke Imbas QR, sediakan kamera semula.
+      if (isScan) {
+        setScannerMessage('Tekan START CAMERA untuk scan QR Visitor Pass.');
+        document.getElementById('startBtn').disabled = false;
+        document.getElementById('stopBtn').disabled = true;
+      }
+    
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
 
     /* =========================================================
        API CONFIG
