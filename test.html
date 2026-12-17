@@ -49,6 +49,9 @@
     .result-status.status-expired,.result-status.status-rejected{background:var(--red-light);color:#b42318}
     .result-status.status-expired .status-icon,.result-status.status-rejected .status-icon{background:#c62828}
     .result-person{display:grid;grid-template-columns:82px minmax(0,1fr);gap:10px;align-items:center;margin:6px 8px 0;padding:8px;border:1px solid var(--line);border-radius:13px 13px 0 0;background:#fff}
+    .result-person-icon svg{width:42px;height:42px;display:block}
+    .result-meta-icon svg{width:21px;height:21px;display:block}
+    .result-actions button svg{width:17px;height:17px;vertical-align:middle;display:inline-block}
     .result-person-icon{height:58px;border-radius:9px;background:#f0f1f7;display:flex;align-items:center;justify-content:center;color:#293451;font-size:36px}
     .result-person-info{min-width:0}
     .result-label{font-size:10px;color:#667085;line-height:1.25}
@@ -65,7 +68,7 @@
     .result-checkin .already-in{display:flex;align-items:center;justify-content:center;gap:9px;background:#16852f;color:#fff;border-radius:9px;padding:10px;font-size:17px;font-weight:900}
     .result-checkin .already-in .check{width:27px;height:27px;border-radius:50%;border:1px solid rgba(255,255,255,.5);display:inline-flex;align-items:center;justify-content:center}
     .result-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:9px 8px 8px}
-    .result-actions button{margin:0;min-height:40px;padding:8px 6px;border-radius:9px;font-size:12px}
+    .result-actions button{margin:0;min-height:40px;padding:8px 6px;border-radius:9px;font-size:12px;display:flex;align-items:center;justify-content:center;gap:5px}
     .result-actions .btn-record{background:#ececf3;color:#252a40}
     .result-actions .btn-new{background:var(--purple-light);color:var(--purple);border:1px solid #d9ceff}
     #visitorStatusMessage{margin:7px 8px 0;padding:8px;font-size:11px}
@@ -164,7 +167,9 @@
       <div id="visitorStatusMessage" class="message hidden"></div>
 
       <div class="result-person">
-        <div class="result-person-icon" aria-hidden="true">♙</div>
+        <div class="result-person-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img" aria-label="Pelawat"><circle cx="24" cy="14" r="8" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M9 41c0-9 6-14 15-14s15 5 15 14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+        </div>
         <div class="result-person-info">
           <div class="result-label">Nama Pelawat</div>
           <div id="detailVisitorName" class="result-name">-</div>
@@ -175,21 +180,21 @@
 
       <div class="result-meta">
         <div class="result-meta-item">
-          <span class="result-meta-icon">⌂</span>
+          <span class="result-meta-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 21v-7h6v7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
           <div>
             <div class="result-label">Unit Rumah</div>
             <div id="detailUnit" class="result-meta-value">-</div>
           </div>
         </div>
         <div class="result-meta-item">
-          <span class="result-meta-icon">▣</span>
+          <span class="result-meta-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 13l1.5-5h15L21 13v6h-2v-2H5v2H3zM6 8l1-3h10l1 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="13" r="1.4" fill="currentColor"/><circle cx="17" cy="13" r="1.4" fill="currentColor"/></svg></span>
           <div>
             <div class="result-label">No. Plat</div>
             <div id="detailPlate" class="result-meta-value">-</div>
           </div>
         </div>
         <div class="result-meta-item">
-          <span class="result-meta-icon">▢</span>
+          <span class="result-meta-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 3v4M17 3v4M3 10h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
           <div>
             <div class="result-label">Tempoh Sah</div>
             <div id="detailValidUntil" class="result-meta-value">-</div>
@@ -219,8 +224,8 @@
       </div>
 
       <div class="result-actions">
-        <button type="button" class="btn-record" onclick="showGlobalMessage('Rekod imbasan telah direkodkan secara automatik.', 'success')">☷ &nbsp; Lihat Rekod</button>
-        <button type="button" class="btn-new" onclick="startNewScan()">▣ &nbsp; Imbas Baharu</button>
+        <button type="button" class="btn-record" onclick="showGlobalMessage('Rekod imbasan telah direkodkan secara automatik.', 'success')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg> &nbsp; Lihat Rekod</button>
+        <button type="button" class="btn-new" onclick="startNewScan()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H4v4M16 3h4v4M4 16v4h4M20 16v4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="8" y="8" width="8" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="2"/></svg> &nbsp; Imbas Baharu</button>
       </div>
     </div>
 
@@ -607,7 +612,7 @@
               'warning'
             );
           } else {
-            showGlobalMessage('Visitor berjaya dijumpai.', 'success');
+            hideGlobalMessage();
           }
         } finally {
           delete window[callbackName];
@@ -680,10 +685,7 @@
     
           document.getElementById('openHouseResult').classList.remove('hidden');
     
-          showGlobalMessage(
-            'Open House sah. Sila masukkan nombor plat kenderaan.',
-            'success'
-          );
+          hideGlobalMessage();
         } finally {
           delete window[callbackName];
     
@@ -765,6 +767,36 @@
        DISPLAY VISITOR
     ========================================================= */
 
+    function formatValidUntil(value) {
+      if (!value) return '-';
+      const raw = String(value).trim();
+
+      // Handle common API formats: dd/mm/yyyy, yyyy-mm-dd, and date-time strings.
+      let day, month, year;
+      let match = raw.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})/);
+      if (match) {
+        day = Number(match[1]);
+        month = Number(match[2]);
+        year = Number(match[3]);
+      } else {
+        match = raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+        if (match) {
+          year = Number(match[1]);
+          month = Number(match[2]);
+          day = Number(match[3]);
+        } else {
+          const parsed = new Date(raw);
+          if (Number.isNaN(parsed.getTime())) return raw;
+          day = parsed.getDate();
+          month = parsed.getMonth() + 1;
+          year = parsed.getFullYear();
+        }
+      }
+
+      const months = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogos', 'Sep', 'Okt', 'Nov', 'Dis'];
+      return day + ' ' + months[month - 1] + ' ' + year;
+    }
+
     function displayVisitor(visitor) {
       document.getElementById('visitorResult').classList.remove('hidden');
 
@@ -793,7 +825,7 @@
       statusMessage.className = 'message hidden';
       statusMessage.textContent = '';
 
-      if (visitor.status === 'REJECTED') {
+      if (String(visitor.status || '').toUpperCase() === 'REJECTED') {
         status.classList.add('status-rejected');
         statusIcon.textContent = '!';
         statusTitle.textContent = 'REJECTED';
@@ -802,7 +834,7 @@
           'Pelawat ini tidak dibenarkan masuk oleh tuan rumah. Sila hubungi tuan rumah untuk maklumat lanjut.';
         statusMessage.classList.add('error');
         statusMessage.classList.remove('hidden');
-      } else if (visitor.status === 'EXPIRED') {
+      } else if (String(visitor.status || '').toUpperCase() === 'EXPIRED') {
         status.classList.add('status-expired');
         statusIcon.textContent = '!';
         statusTitle.textContent = 'EXPIRED';
@@ -1178,6 +1210,12 @@
 
     function setScannerMessage(message) {
       document.getElementById('scannerMessage').textContent = message;
+    }
+
+    function hideGlobalMessage() {
+      const element = document.getElementById('globalMessage');
+      element.textContent = '';
+      element.className = 'message hidden';
     }
 
     function showGlobalMessage(message, type) {
