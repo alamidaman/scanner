@@ -62,6 +62,8 @@
     .result-meta-item:last-child{border-right:0}
     .result-meta-icon{font-size:19px;line-height:1.2;flex:0 0 auto;color:#293451}
     .result-meta-value{font-size:12px;font-weight:850;color:#171b2e;line-height:1.25;overflow-wrap:anywhere}
+    #detailPlate{font-size:23px;font-weight:900;line-height:1.15;letter-spacing:.7px;color:#171b3b}
+    .result-meta-item:has(#detailPlate){background:#f7f5ff}
     .result-meta-value small{display:block;font-size:10px;font-weight:600;color:#475067;margin-top:2px}
     .result-checkin{margin:9px 8px 0}
     .result-checkin .btn-checkin{margin:0;min-height:43px;padding:9px 12px;border-radius:9px;font-size:17px}
@@ -544,6 +546,10 @@
 
       const result = document.getElementById('visitorResult');
       if (result) result.classList.add('hidden');
+
+      // Elakkan maklumat Open House lama kekal apabila QR pelawat biasa diimbas.
+      const openHouseResult = document.getElementById('openHouseResult');
+      if (openHouseResult) openHouseResult.classList.add('hidden');
 
       currentVisitor = null;
     }
